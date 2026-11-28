@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexis E-Commerce Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#14263b;font:16px system-ui,sans-serif}main{max-width:950px;margin:auto;padding:22px}h1,h2{margin:0 0 12px}h1{font-size:clamp(26px,5vw,42px)}p{line-height:1.55}header{background:#112947;color:white;padding:24px;border-radius:16px}section{background:white;padding:20px;margin:16px 0;border-radius:14px;border:1px solid #d6e0eb}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.metric{background:#ecf3fc;padding:14px;border-radius:10px}.metric strong{display:block;font-size:24px;margin-top:5px}label{display:grid;gap:5px;margin-bottom:10px}input,select,button{font:inherit;padding:9px;min-width:0;border:1px solid #8296ac;border-radius:7px;background:white;color:inherit}button{background:#174c83;color:white;cursor:pointer}details{margin-top:14px}summary{cursor:pointer}.table{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd;white-space:nowrap}[hidden]{display:none!important}
+</style>
+<main><header><h1>Nexis E-Commerce Hub</h1><div>Shopee Malaysia · TikTok Shop · TikTok Ads</div></header>
+<section><h2>客户总览</h2><div class="grid"><label>客户<select id="client"></select></label><label>开始日期<input type="date" id="from"></label><label>结束日期<input type="date" id="to"></label></div><div class="grid" id="metrics"></div><details><summary>新增客户</summary><form id="add"><label>客户名称<input id="name" required maxlength="80"></label><button>新增</button></form></details></section>
+<section><h2>录入数据</h2><p>数据保存在当前浏览器。示例数据使用独立客户。真实报表请先去掉订单号、姓名和电话，仅保留日汇总。</p>
+<div class="grid"><label>来源<select id="source"><option value="shopee">Shopee 销量</option><option value="shop">TikTok Shop 销量</option><option value="ads">TikTok Ads</option><option value="gmvmax">TikTok GMV Max</option></select></label><label>报表账号／店铺<input id="account" value="主账号" maxlength="80"></label></div>
+<label>导入日汇总 CSV<input id="csv" type="file" accept=".csv,text/csv"></label><p id="csvHelp"></p><button id="template">下载 CSV 模板</button>
+<details><summary>手动录入</summary><form id="entry"><label>日期<input id="day" type="date" required></label><div class="grid" id="fields"></div><button>保存</button></form></details><p id="status" role="status"></p></section>
+<section><h2>报表明细</h2><div class="table"><table><thead><tr><th>日期</th><th>来源</th><th>账号</th><th>指标</th></tr></thead><tbody id="rows"></tbody></table></div></section></main>
+<script>
+const $ = id => document.getElementById(id);
+const definitions = {
+  orders: '订单数', units: '销量（件）', gmv: '销售额（RM）',
+  impressions: '广告曝光', clicks: '广告点击', spend: '广告费（RM）',
+  product_impressions: '商品曝光', product_clicks: '商品点击'
+};
+const sources = {
+  shopee: ['orders','units','gmv'], shop: ['orders','units','gmv'],
+  ads: ['impressions','clicks','spend'], gmvmax: ['product_impressions','product_clicks','spend']
+};
+const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kuala_Lumpur'}).format(new Date());
+const storage = 'nexis-hub-v1';
+const examples = { clients: ['示例 · 广告客户','示例 · 销量客户'], rows: [
+  {client:0,day:today,source:'ads',account:'示例',values:{impressions:2400,clicks:52,spend:27.5}},
+  {client:1,day:today,source:'shopee',account:'示例',values:{orders:9,units:12,gmv:138.9}}
+]};
+let state = examples;
+try { const saved = localStorage.getItem(storage); if (saved) state = JSON.parse(saved); }
+catch { $('status').textContent = '浏览器暂时无法读取已保存的数据。'; }
+function save(next) {
+  localStorage.setItem(storage, JSON.stringify(next));
+  state = next;
+}
+function add(parent, tag, value) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  parent.append(node);
+  return node;
+}
+function renderClients(selected = 0) {
+  $('client').replaceChildren();
+  state.clients.forEach((name,index) => { add($('client'),'option',name).value = index; });
+  $('client').value = selected;
+}
+function renderFields() {
+  const keys = sources[$('source').value];
+  $('csvHelp').textContent = 'CSV 栏位：date,' + keys.join(',') + '。同一客户、账号、来源和日期的记录会更新。';
+  $('fields').replaceChildren();
+  keys.forEach(key => {
+    const field = add(add($('fields'),'label',definitions[key]),'input');
+    Object.assign(field,{name:key,type:'number',min:'0',step:['gmv','spend'].includes(key)?'0.01':'1',required:true});
+  });
+}
+const format = n => n.toLocaleString('en-MY',{maximumFractionDigits:2});
+function render() {
+  const rows = state.rows.filter(r => r.client === Number($('client').value) &&
+    (!$('from').value || r.day >= $('from').value) && (!$('to').value || r.day <= $('to').value));
+  $('rows').replaceChildren();
+  $('metrics').replaceChildren();
+  const totals = {};
+  for (const row of rows.sort((a,b) => b.day.localeCompare(a.day))) {
+    const tr = add($('rows'),'tr');
+    const label = $('source').querySelector('option[value="' + row.source + '"]').textContent;
+    const details = Object.entries(row.values).map(([k,v]) => definitions[k] + ' ' + format(v));
+    [row.day,label,row.account,details.join(' · ')].forEach(value => add(tr,'td',value));
+    for (const [key,value] of Object.entries(row.values)) totals[key] = (totals[key] || 0) + value;
+  }
+  if (!rows.length) add($('metrics'),'p','这个日期范围还没有报表。');
+  for (const [key,value] of Object.entries(totals)) {
+    const card = add($('metrics'),'div');
+    card.className = 'metric';
+    add(card,'span',definitions[key]);
+    add(card,'strong',format(value));
+  }
+}
+function buildRow(day, raw) {
+  const date = new Date(day + 'T00:00:00Z');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(+date) || date.toISOString().slice(0,10) !== day) throw Error('日期必须是有效的 YYYY-MM-DD。');
+  const source = $('source').value;
+  const account = $('account').value.trim();
+  if (!account) throw Error('请输入账号或店铺名称。');
+  const values = {};
+  for (const key of sources[source]) {
+    const value = Number(raw[key]);
+    if (!String(raw[key] ?? '').trim() || !Number.isFinite(value) || value < 0 || (!['gmv','spend'].includes(key) && !Number.isSafeInteger(value))) throw Error(definitions[key] + ' 格式不正确。');
+    values[key] = value;
+  }
+  return {client:Number($('client').value),day,source,account,values};
+}
+function storeRows(records) {
+  const key = ({client,day,source,account}) => JSON.stringify([client,day,source,account]);
+  const map = new Map(state.rows.map(row => [key(row),row]));
+  for (const row of records) map.set(key(row),row);
+  save({...state,rows:[...map.values()]});
+  render();
+  $('status').textContent = '已保存 ' + records.length + ' 行。';
+}
+$('add').onsubmit = event => {
+  event.preventDefault();
+  const name = $('name').value.trim();
+  if (!name || state.clients.includes(name)) { $('status').textContent = '请输入未使用的客户名称。'; return; }
+  try { save({...state,clients:[...state.clients,name]}); renderClients(state.clients.length-1); render(); event.target.reset(); }
+  catch (error) { $('status').textContent = error.message; }
+};
+$('entry').onsubmit = event => {
+  event.preventDefault();
+  try { storeRows([buildRow($('day').value,Object.fromEntries(new FormData(event.target)))]); }
+  catch (error) { $('status').textContent = error.message; }
+};
+function csvFields(line) {
+  if (!/^(?:"(?:[^"]|"")*"|[^",]*)(?:,(?:"(?:[^"]|"")*"|[^",]*))*$/.test(line)) throw Error('CSV 格式不正确。');
+  return line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(field => field.replace(/^"|"$/g,'').replace(/""/g,'"').trim());
+}
+$('csv').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 2_000_000) throw Error('CSV 请小于 2 MB。');
+    const customer = $('client').value, source = $('source').value, account = $('account').value;
+    const lines = (await file.text()).trim().split(/\r?\n/).filter(line => line.trim());
+    if (customer !== $('client').value || source !== $('source').value || account !== $('account').value) throw Error('客户或来源已改变，请重新导入。');
+    const headers = csvFields(lines.shift() || '');
+    if (!['date',...sources[source]].every(key => headers.includes(key)) || new Set(headers).size !== headers.length || !lines.length) throw Error('CSV 栏位或数据缺失，请参考模板。');
+    const records = lines.map((line,index) => {
+      try {
+        const fields = csvFields(line);
+        if (fields.length !== headers.length) throw Error('栏位数量不符。');
+        const raw = Object.fromEntries(headers.map((key,i) => [key,fields[i]]));
+        return buildRow(raw.date,raw);
+      } catch (error) { throw Error('第 ' + (index+2) + ' 行：' + error.message); }
+    });
+    storeRows(records);
+  } catch (error) { $('status').textContent = error.message; }
+  finally { event.target.value = ''; }
+};
+$('template').onclick = () => {
+  const keys = sources[$('source').value];
+  const csv = ['date',...keys].join(',')+'\n';
+  const url = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  const link = document.createElement('a');
+  Object.assign(link,{href:url,download:'nexis-'+$('source').value+'.csv'});
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+$('source').onchange = renderFields;
+for (const id of ['client','from','to']) $(id).onchange = render;
+$('day').value = today;
+renderClients();
+renderFields();
+render();
+</script></html>
