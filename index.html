@@ -3,13 +3,13 @@
 <title>Nexis | 电商数据看板</title><style>
 *{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#142126;font:15px system-ui,sans-serif}main{max-width:1232px;margin:auto;padding:24px clamp(14px,4vw,50px) 42px}h1,h2,h3,p{margin:0}button,input,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #356ed0;outline-offset:3px}button{cursor:pointer;background:#142126;color:#fff;border:0;border-radius:10px;padding:10px 15px;font-weight:650}button.alt{background:#e9eef0;color:#203037}button:disabled{opacity:.45;cursor:not-allowed}input,select{min-height:42px;max-width:100%;border:1px solid #cdd7db;background:#fff;color:#142126;border-radius:8px;padding:8px}label{display:grid;gap:5px;font-size:13px;font-weight:650}.hero{background:#122024;color:#f4f8f5;border-radius:23px;padding:clamp(22px,5vw,52px);background-image:radial-gradient(ellipse at 100% 0%,#425838 0%,transparent 68%);display:grid;gap:12px}.eyebrow{letter-spacing:.21em;text-transform:uppercase;color:#c9f470;font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,62px);letter-spacing:-.06em;line-height:1.07}.hero p{color:#cbd9d5;line-height:1.5}.badge{display:inline-block;width:max-content;padding:5px 10px;background:#dff0c7;color:#34451c;border-radius:30px;font-size:12px;font-weight:750}.controls,.panel{background:#fff;border:1px solid #dce4e5;border-radius:18px;padding:18px;margin-top:16px}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px}.controls label{flex:1;min-width:136px;max-width:270px}.panel h2{font-size:20px}.sect-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.hint{color:#506367;font-size:13px;line-height:1.55}.mode{margin-left:auto;display:flex;gap:6px;align-items:center}.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.card{background:#f3f6f5;border:1px solid #e4ece8;border-radius:13px;padding:14px}.card strong{font-size:clamp(21px,3vw,31px);display:block;letter-spacing:-.04em;margin:5px 0;font-variant-numeric:tabular-nums}.label{font-size:13px;color:#384e50}.tiny{font-size:11px;color:#4f6264}.table{overflow:auto}table{width:100%;border-collapse:collapse;min-width:690px;font-variant-numeric:tabular-nums}caption{text-align:left;position:absolute;clip-path:inset(100%)}th,td{padding:11px 8px;border-bottom:1px solid #e9eeee;white-space:nowrap;text-align:right}th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}th{font-size:12px;color:#456065}.tag{padding:4px 8px;border-radius:20px;background:#fff0d2;color:#624716;font-size:11px}.tag.ok{background:#e6f3e3;color:#345a2b}details summary{font-weight:750;cursor:pointer}details[open] summary{margin-bottom:12px}.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin:12px 0}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#status,#cloudNote{margin-top:10px;min-height:1.5em}footer{margin:18px 2px;color:#506367;font-size:12px} @media(max-width:550px){main{padding-top:12px}.panel,.controls{padding:13px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:10px}.mode{margin-left:0}.controls label{max-width:none}}
 </style></head><body><main>
-<header class="hero"><div class="eyebrow">Nexis Global / Commerce Intelligence</div><h1>电商数据看板</h1><p>7 家客户与 2 间自营店。广告、原帖、店铺业绩和待处理订单分开看。</p><span class="badge" id="badge">日汇总 · 未自动同步</span></header>
+<header class="hero"><div class="eyebrow">Nexis Global / Commerce Intelligence</div><h1>电商数据看板</h1><p>7 家客户与 3 间自营店。广告、原帖、店铺业绩和待处理订单分开看。</p><span class="badge" id="badge">日汇总 · 未自动同步</span></header>
 <section class="controls" aria-label="日期和显示模式">
 <label>开始日期<input type="date" id="from"></label><label>结束日期<input type="date" id="to"></label><div class="tools"><button class="alt" id="today">今天</button><button class="alt" id="week">近 7 天</button></div>
 <label>客户<select id="acctFilter"><option value="">全部账号</option></select></label><div class="mode"><label><span>显示模式</span><select id="mode"><option value="real">实际报表</option><option value="demo">演示数据</option></select></label></div></section>
-<section class="panel" aria-labelledby="ownTitle"><div class="sect-head"><h2 id="ownTitle">自营店 · 订单工作台</h2><span class="hint">新订单按日；待处理订单用每个店最新快照，不跨天累加。</span></div>
-<div class="cards" id="ownCards"></div><div class="table"><table><caption>自营两店订单与广告</caption><thead><tr><th>店铺</th><th>店铺订单</th><th>广告花费</th><th>新订单（分日期合计）</th><th>待处理（最新快照）</th><th>待处理快照日期</th></tr></thead><tbody id="ownRows"></tbody></table></div>
-<details><summary>查看每天的订单记录</summary><p class="hint">仅保存日汇总，不保存买家资料、运单或打印文件；两平台各自显示。</p><div class="table"><table><caption>订单中台日明细</caption><thead><tr><th>来源店铺</th><th>马来西亚日期</th><th>当天新订单</th><th>当天记录的待处理</th></tr></thead><tbody id="queueRows"></tbody></table></div></details></section>
+<section class="panel" aria-labelledby="ownTitle"><div class="sect-head"><h2 id="ownTitle">自营店 · BigSeller 订单工作台</h2><span class="hint">新订单按日；待处理订单用每个店最新快照，不跨天累加。</span></div>
+<div class="cards" id="ownCards"></div><div class="table"><table><caption>自营三店订单与广告</caption><thead><tr><th>店铺</th><th>店铺订单</th><th>广告花费</th><th>新订单（分日期合计）</th><th>待处理（最新快照）</th><th>待处理快照日期</th></tr></thead><tbody id="ownRows"></tbody></table></div>
+<details><summary>查看每天的订单记录</summary><p class="hint">仅保存日汇总，不保存买家资料、运单或打印文件；三个平台各自显示。</p><div class="table"><table><caption>订单中台日明细</caption><thead><tr><th>来源店铺</th><th>马来西亚日期</th><th>当天新订单</th><th>当天记录的待处理</th></tr></thead><tbody id="queueRows"></tbody></table></div></details></section>
 <section class="panel" aria-labelledby="salesTitle"><div class="sect-head"><h2 id="salesTitle">01　销售店</h2><span class="hint">店铺销售来自 Seller Center；ROAS 仅按同源广告收入与花费计算。</span></div>
 <div class="cards" id="salesCards"></div><div class="table"><table><caption>销售店分项数据</caption><thead><tr><th>店铺</th><th>店铺订单</th><th>件数</th><th>店铺销售额</th><th>GMV Max 花费</th><th>ROAS</th><th>报表</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
 <section class="panel" aria-labelledby="brandTitle"><div class="sect-head"><h2 id="brandTitle">02　Ads Manager 付费视频</h2><span class="hint">15 秒有效观看不等于总播放量。</span></div>
@@ -29,15 +29,15 @@
 <details style="margin-top:12px"><summary>本机草稿记录</summary><ul id="draftLog"></ul></details></section>
 <section class="panel"><details><summary>导入、备份与账号名称</summary>
 <p class="hint">只导入每天的汇总，不要上传顾客姓名、电话或订单明细。未填指标显示「—」，填 0 才会显示 0。</p>
-<div class="form"><label>选择账号<select id="slot"></select></label><label>账号显示名<input id="nick" maxlength="80"></label><label>报表类型<select id="src"><option value="shop">TikTok Shop 销量</option><option value="shopee">Shopee 销量</option><option value="gmvmax">TikTok GMV Max</option><option value="ads">Ads Manager 付费视频</option><option value="organic">TikTok 账号日汇总</option><option value="shopee_ads">Shopee 广告费</option><option value="fulfillment">自营订单中台：新单 / 待处理</option></select></label><label>导入 CSV<input id="file" type="file" accept=".csv,text/csv"></label></div>
+<div class="form"><label>选择账号<select id="slot"></select></label><label>账号显示名<input id="nick" maxlength="80"></label><label>报表类型<select id="src"><option value="shop">TikTok Shop 销量</option><option value="shopee">Shopee 销量</option><option value="gmvmax">TikTok GMV Max</option><option value="ads">Ads Manager 付费视频</option><option value="organic">TikTok 账号日汇总</option><option value="shopee_ads">Shopee 广告费</option><option value="lazada">Lazada 店铺订单</option><option value="fulfillment">自营订单中台：新单 / 待处理</option></select></label><label>导入 CSV<input id="file" type="file" accept=".csv,text/csv"></label></div>
 <div class="tools"><button class="alt" id="rename">保存显示名</button><button class="alt" id="tpl">下载当前 CSV 模板</button><button class="alt" id="backup">备份本机所有报表</button></div>
 <p class="hint" id="columns"></p><p id="cloudNote" class="hint">正在检查数据连接…</p><p id="status" role="status" class="hint"></p>
 </details></section><footer>Asia/Kuala_Lumpur · MYR · 选择日期后显示该期间有记录的指标；未导入的日期不会补 0。</footer></main>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), types={shop:['orders','units','gmv'],shopee:['orders','units','gmv'],gmvmax:['spend','ad_gmv','ad_orders','product_impressions','product_clicks'],ads:['spend','impressions','views','views_15s','clicks'],organic:['post_views','profile_views','engagements'],shopee_ads:['spend'],fulfillment:['new_orders','pending_orders']};
+const $=id=>document.getElementById(id), types={shop:['orders','units','gmv'],shopee:['orders','units','gmv'],gmvmax:['spend','ad_gmv','ad_orders','product_impressions','product_clicks'],ads:['spend','impressions','views','views_15s','clicks'],organic:['post_views','profile_views','engagements'],shopee_ads:['spend'],fulfillment:['new_orders','pending_orders'],lazada:['orders','units','gmv']};
 const slots=Object.fromEntries(Array.from({length:7},(_,i)=>[i<5?'s'+(i+1):'b'+(i-4),i<5?'销售店 '+(i+1):'品牌 '+(i-4)]));
-Object.assign(slots,{own_s:'自营 Shopee',own_t:'自营 TikTok Shop'});
+Object.assign(slots,{own_s:'自营 Shopee',own_t:'自营 TikTok Shop',own_l:'自营 Lazada'});
 const key='nexis-hub-v2', zone='Asia/Kuala_Lumpur', dateFmt=new Intl.DateTimeFormat('sv-SE',{timeZone:zone});
 let db={rows:[],names:{},extras:{}}, remote=false, localIssue='';
 const dayNow=()=>dateFmt.format(new Date()), id=r=>[r.slot,r.day,r.src].join('|');
@@ -94,18 +94,18 @@ for(const x of ['from','to','mode'])$(x).onchange=show;
 $('today').onclick=()=>{$('from').value=$('to').value=dayNow();show();};
 $('week').onclick=()=>{const d=new Date(dayNow()+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-6);$('from').value=d.toISOString().slice(0,10);$('to').value=dayNow();show();};
 
-const isOwn=s=>s==='own_s'||s==='own_t';
-function canSource(s,src){if(s==='own_s')return ['shopee','shopee_ads','fulfillment'].includes(src);if(s==='own_t')return ['shop','gmvmax','ads','organic','fulfillment'].includes(src);if(typeFor(s)==='brand')return ['ads','organic'].includes(src);return ['shop','shopee','gmvmax','ads','organic'].includes(src);}
+const isOwn=s=>s==='own_s'||s==='own_t'||s==='own_l';
+function canSource(s,src){if(s==='own_l')return ['lazada','fulfillment'].includes(src);if(s==='own_s')return ['shopee','shopee_ads','fulfillment'].includes(src);if(s==='own_t')return ['shop','gmvmax','ads','organic','fulfillment'].includes(src);if(typeFor(s)==='brand')return ['ads','organic'].includes(src);return ['shop','shopee','gmvmax','ads','organic'].includes(src);}
 function renderOwn(rows,selected){
- const out=$('ownRows'),daily=$('queueRows');out.replaceChildren();daily.replaceChildren();const chosen=['own_s','own_t'].filter(x=>!selected||x===selected);
+ const out=$('ownRows'),daily=$('queueRows');out.replaceChildren();daily.replaceChildren();const chosen=['own_s','own_t','own_l'].filter(x=>!selected||x===selected);
  const stats=[];
  for(const s of chosen){const own=rows.filter(r=>r.slot===s), queue=own.filter(r=>r.src==='fulfillment').sort((a,b)=>b.day.localeCompare(a.day)),latest=queue.find(r=>Number.isFinite(r.v.pending_orders));
- const ads=own.filter(r=>r.src===(s==='own_s'?'shopee_ads':'gmvmax')),orders=own.filter(r=>r.src===(s==='own_s'?'shopee':'shop')),name=db.names[s]||names()[s];
+ const ads=own.filter(r=>r.src===(s==='own_s'?'shopee_ads':s==='own_t'?'gmvmax':null)),orders=own.filter(r=>r.src===(s==='own_s'?'shopee':s==='own_t'?'shop':'lazada')),name=db.names[s]||names()[s];
  const r=el('tr');[name,num(sum(orders,'orders')),money(sum(ads,'spend')),num(sum(queue,'new_orders')),num(latest?.v.pending_orders),latest?.day||'—'].forEach((v,i)=>r.append(el(i===0?'th':'td',v)));out.append(r);
  stats.push([name+'待处理',num(latest?.v.pending_orders),latest?'快照 '+latest.day:'待接入 / 导入']);
  for(const q of queue){const line=el('tr');[name,q.day,num(q.v.new_orders),num(q.v.pending_orders)].forEach(x=>line.append(el('td',x)));daily.append(line);}
  }
- if(!stats.length)stats.push(['仅自营两店','—','切换到全部账号或选择自营店']);
+ if(!stats.length)stats.push(['仅自营三店','—','切换到全部账号或选择自营店']);
  cards($('ownCards'),stats);
 }
 
