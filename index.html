@@ -11,6 +11,13 @@
 <div class="cards" id="salesCards"></div><div class="table"><table><caption>销售店分项数据</caption><thead><tr><th>店铺</th><th>店铺订单</th><th>件数</th><th>店铺销售额</th><th>GMV Max 花费</th><th>ROAS</th><th>报表</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
 <section class="panel" aria-labelledby="brandTitle"><div class="sect-head"><h2 id="brandTitle">02　品牌推广</h2><span class="hint">15 秒有效观看不等于总播放量。</span></div>
 <div class="cards" id="brandCards"></div><div class="table"><table><caption>品牌推广分项数据</caption><thead><tr><th>品牌账号</th><th>花费</th><th>曝光</th><th>总播放</th><th>15 秒有效观看</th><th>点击</th><th>报表</th></tr></thead><tbody id="brandRows"></tbody></table></div></section>
+<section class="panel" aria-labelledby="actionsTitle"><div class="sect-head"><h2 id="actionsTitle">03　广告管理</h2><span class="tag">草稿模式 · 不会修改 TikTok</span></div>
+<p class="hint">广告费是已经花掉的钱；要停止后续花费，请在平台暂停投放。暂停不等于删除。</p>
+<form id="change"><div class="form"><label>投放账号<select id="changeSlot"></select></label><label>层级<select id="level"><option>广告系列</option><option>广告组</option><option>单条广告</option></select></label><label>广告名称或 ID<input id="campaign" maxlength="100" required placeholder="从 Ads Manager 核对"></label><label>准备操作<select id="actionType"><option value="pause">暂停投放</option><option value="resume">恢复投放</option><option value="budget">调整日预算</option></select></label></div>
+<div id="budgetFields" class="form" hidden><label>目前日预算（RM，选填）<input id="oldBudget" type="number" min="0.01" step="0.01"></label><label>拟设日预算（RM）<input id="newBudget" type="number" min="0.01" max="1000000" step="0.01"></label></div>
+<div class="tools"><button type="submit">预览变更草稿</button><a id="adsLink" rel="noopener noreferrer" target="_blank" href="https://ads.tiktok.com/">打开 Ads Manager</a></div></form>
+<p id="actionStatus" class="hint" role="status"></p><div id="actionDraft" hidden class="card" style="margin-top:12px"><div class="label">请核对账号、对象和变更</div><p id="draftText" style="margin:8px 0"></p><button id="saveDraft" type="button">保存本机草稿</button></div>
+<details style="margin-top:12px"><summary>本机草稿记录</summary><ul id="draftLog"></ul></details></section>
 <section class="panel"><details><summary>导入、备份与账号名称</summary>
 <p class="hint">只导入每天的汇总，不要上传顾客姓名、电话或订单明细。未填指标显示「—」，填 0 才会显示 0。</p>
 <div class="form"><label>选择账号<select id="slot"></select></label><label>账号显示名<input id="nick" maxlength="80"></label><label>报表类型<select id="src"><option value="shop">TikTok Shop 销量</option><option value="shopee">Shopee 销量</option><option value="gmvmax">TikTok GMV Max</option><option value="ads">TikTok Ads 品牌</option></select></label><label>导入 CSV<input id="file" type="file" accept=".csv,text/csv"></label></div>
@@ -65,7 +72,7 @@ function csv(text,slot,src){if(!Object.hasOwn(types,src)||!Object.hasOwn(names()
 async function checkRemote(){try{const r=await fetch('/api/nexis-dashboard',{cache:'no-store'});if(!r.ok)throw Error();const x=await r.json();if(!Array.isArray(x.rows))throw Error();synced=x.rows;remote=true;$('cloudNote').textContent='私有云端可用。七个默认账号的日汇总可上传并在其他已登录设备查看。';}catch{$('cloudNote').textContent='未连接私有云端：导入仅保存在这个浏览器。';}show();}
 $('file').onchange=async e=>{const f=e.target.files[0], s=$('slot').value,src=$('src').value;if(!f)return;try{if(f.size>500000)throw Error('CSV 不可超过 500 KB。');const rows=csv(await f.text(),s,src), local=new Map(db.rows.map(r=>[id(r),r]));for(const r of rows)local.set(id(r),r);save({...db,rows:[...local.values()]});$('mode').value='real';$('from').value=rows.map(r=>r.day).sort()[0];$('to').value=rows.map(r=>r.day).sort().at(-1);show();
  let msg='已保存 '+rows.length+' 行到本机。';if(remote&&Object.hasOwn(slots,s)){try{const r=await fetch('/api/nexis-dashboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rows})});if(!r.ok)throw Error();msg+=' 已更新私有云端。';await checkRemote();}catch{msg+=' 云端写入失败，重新导入可重试。';}}$('status').textContent=msg;}catch(err){$('status').textContent=err.message;}finally{e.target.value='';}};
-$('rename').onclick=()=>{const s=$('slot').value,n=$('nick').value.trim();if(!n){$('status').textContent='请输入显示名。';return;}try{save({...db,names:{...db.names,[s]:n}});refreshSlot(s);show();$('status').textContent='已保存本机显示名。';}catch(e){$('status').textContent=e.message;}};
+$('rename').onclick=()=>{const s=$('slot').value,n=$('nick').value.trim();if(!n){$('status').textContent='请输入显示名。';return;}try{save({...db,names:{...db.names,[s]:n}});refreshSlot(s);updateActions();invalidate();show();$('status').textContent='已保存本机显示名。';}catch(e){$('status').textContent=e.message;}};
 $('tpl').onclick=()=>dl('nexis-'+$('src').value+'-template.csv','date,'+types[$('src').value].join(',')+'\n','text/csv;charset=utf-8');
 $('backup').onclick=()=>dl('nexis-backup-'+dayNow()+'.json',JSON.stringify(db,null,2),'application/json');
 $('slot').onchange=()=>{ $('nick').value=db.names[$('slot').value]||names()[$('slot').value];srcHelp();};$('src').onchange=srcHelp;
@@ -73,4 +80,41 @@ for(const x of ['from','to','mode'])$(x).onchange=show;
 $('today').onclick=()=>{$('from').value=$('to').value=dayNow();show();};
 $('week').onclick=()=>{const d=new Date(dayNow()+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-6);$('from').value=d.toISOString().slice(0,10);$('to').value=dayNow();show();};
 refreshSlot();srcHelp();$('status').textContent=localIssue;$('today').click();if(/^https?:$/.test(location.protocol))checkRemote();else $('cloudNote').textContent='离线预览：导入仅保存在当前浏览器。';
+
+const ops={pause:'暂停投放',resume:'恢复投放',budget:'调整日预算'};
+const adIds=typeof snapshotIds==='undefined'?{}:snapshotIds;
+let pending;
+function updateActions(){
+ const old=$('changeSlot').value;$('changeSlot').replaceChildren();
+ for(const [s,l] of Object.entries(names())){const o=el('option',db.names[s]||l);o.value=s;$('changeSlot').append(o);}
+ if(Object.hasOwn(names(),old))$('changeSlot').value=old;
+ updateAdsLink();logDraft();
+}
+function updateAdsLink(){
+ const v=adIds[$('changeSlot').value];
+ $('adsLink').href=typeof v==='string'&&/^\d{10,24}$/.test(v)?'https://ads.tiktok.com/i18n/manage/campaign?aadvid='+v:'https://ads.tiktok.com/';
+}
+function refreshOperation(){
+ const selectBudget=$('actionType').value==='budget';$('budgetFields').hidden=!selectBudget;
+ $('newBudget').required=selectBudget;$('newBudget').disabled=!selectBudget;$('oldBudget').disabled=!selectBudget;
+}
+function invalidate(){pending=undefined;$('actionDraft').hidden=true;}
+$('changeSlot').onchange=updateAdsLink;
+$('actionType').onchange=refreshOperation;
+$('change').addEventListener('input',invalidate);
+$('change').addEventListener('change',invalidate);
+function describe(r){const b=r.type==='budget'?'：'+(r.old==null?'原预算未核实':money(r.old))+' → '+money(r.next)+'/日':'';
+ return (db.names[r.slot]||names()[r.slot]||r.slot)+' · '+r.level+'「'+r.target+'」 · '+ops[r.type]+b;
+}
+$('change').onsubmit=e=>{e.preventDefault();invalidate();const slot=$('changeSlot').value,target=$('campaign').value.trim(),type=$('actionType').value,level=$('level').value;
+ if(!target||!Object.hasOwn(names(),slot)||!Object.hasOwn(ops,type))return;
+ const old=$('oldBudget').value?Number($('oldBudget').value):null,next=Number($('newBudget').value);
+ if(type==='budget'&&(level==='单条广告'||!Number.isFinite(next)||next<=0||next>1000000)){ $('actionStatus').textContent='请在广告系列或广告组设置有效日预算；单条广告不在这里设置预算。';return;}
+ pending={slot,target,type,level,day:dayNow(),...(type==='budget'?{old,next}:{})};
+ $('draftText').textContent=describe(pending)+'。这只是草稿，不会提交到 TikTok。';$('actionStatus').textContent='';$('actionDraft').hidden=false;
+};
+$('saveDraft').onclick=()=>{if(!pending)return;try{save({...db,drafts:[pending,...(db.drafts||[])].slice(0,40)});invalidate();logDraft();$('actionStatus').textContent='已保存本机草稿，未修改 TikTok。';}catch(e){$('actionStatus').textContent='无法保存到此浏览器。';}};
+function logDraft(){$('draftLog').replaceChildren();const logs=db.drafts||[];if(!logs.length)$('draftLog').append(el('li','还没有草稿。'));for(const r of logs)$('draftLog').append(el('li',r.day+' · '+describe(r)+'（未提交）'));}
+updateActions();refreshOperation();
+
 </script></body></html>
