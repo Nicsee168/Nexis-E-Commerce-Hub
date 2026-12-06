@@ -1,4 +1,4 @@
-const metricMap={shop:['orders','units','gmv'],shopee:['orders','units','gmv'],gmvmax:['spend','ad_gmv','ad_orders','product_impressions','product_clicks'],ads:['spend','impressions','views','views_15s','clicks']};
+const metricMap={shop:['orders','units','gmv'],shopee:['orders','units','gmv'],gmvmax:['spend','ad_gmv','ad_orders','product_impressions','product_clicks'],ads:['spend','impressions','views','views_15s','clicks'],organic:['post_views','profile_views','engagements'],shopee_ads:['spend'],fulfillment:['new_orders','pending_orders']};
 const money=new Set(['spend','gmv','ad_gmv']);
 const json=(obj,status=200)=>Response.json(obj,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
 const decoder=new TextDecoder();
@@ -25,8 +25,14 @@ async function trusted(request,env){
   return await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,bytes(s),new TextEncoder().encode(h+'.'+p));
  }catch{return false;}
 }
+function allowed(s,src){
+ if(s==='own_s')return ['shopee','shopee_ads','fulfillment'].includes(src);
+ if(s==='own_t')return ['shop','gmvmax','ads','organic','fulfillment'].includes(src);
+ if(s.startsWith('b'))return ['ads','organic'].includes(src);
+ return ['shop','shopee','gmvmax','ads','organic'].includes(src);
+}
 function valid(r){
- if(!r||typeof r!=='object'||typeof r.slot!=='string'||!/^(s[1-5]|b[1-2])$/.test(r.slot)||typeof r.src!=='string'||!Object.hasOwn(metricMap,r.src)||((r.src==='ads')!==r.slot.startsWith('b')))return false;
+ if(!r||typeof r!=='object'||typeof r.slot!=='string'||!/^(s[1-5]|b[1-2]|own_[st])$/.test(r.slot)||typeof r.src!=='string'||!Object.hasOwn(metricMap,r.src)||!allowed(r.slot,r.src))return false;
  if(typeof r.day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.day)||typeof r.v!=='object'||!r.v||Array.isArray(r.v))return false;
  const d=new Date(r.day+'T00:00:00Z');if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==r.day)return false;
  const kv=Object.entries(r.v);return kv.length>0&&kv.every(([k,v])=>metricMap[r.src].includes(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1e12&&(money.has(k)||Number.isInteger(v)));
