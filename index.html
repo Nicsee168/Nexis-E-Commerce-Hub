@@ -1,155 +1,76 @@
 <!doctype html>
-<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nexis E-Commerce Hub</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#14263b;font:16px system-ui,sans-serif}main{max-width:950px;margin:auto;padding:22px}h1,h2{margin:0 0 12px}h1{font-size:clamp(26px,5vw,42px)}p{line-height:1.55}header{background:#112947;color:white;padding:24px;border-radius:16px}section{background:white;padding:20px;margin:16px 0;border-radius:14px;border:1px solid #d6e0eb}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.metric{background:#ecf3fc;padding:14px;border-radius:10px}.metric strong{display:block;font-size:24px;margin-top:5px}label{display:grid;gap:5px;margin-bottom:10px}input,select,button{font:inherit;padding:9px;min-width:0;border:1px solid #8296ac;border-radius:7px;background:white;color:inherit}button{background:#174c83;color:white;cursor:pointer}details{margin-top:14px}summary{cursor:pointer}.table{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd;white-space:nowrap}[hidden]{display:none!important}
-</style>
-<main><header><h1>Nexis E-Commerce Hub</h1><div>Shopee Malaysia · TikTok Shop · TikTok Ads</div></header>
-<section><h2>客户总览</h2><div class="grid"><label>客户<select id="client"></select></label><label>开始日期<input type="date" id="from"></label><label>结束日期<input type="date" id="to"></label></div><div class="grid" id="metrics"></div><details><summary>新增客户</summary><form id="add"><label>客户名称<input id="name" required maxlength="80"></label><button>新增</button></form></details></section>
-<section><h2>录入数据</h2><p>数据保存在当前浏览器。示例数据使用独立客户。真实报表请先去掉订单号、姓名和电话，仅保留日汇总。</p>
-<div class="grid"><label>来源<select id="source"><option value="shopee">Shopee 销量</option><option value="shop">TikTok Shop 销量</option><option value="ads">TikTok Ads</option><option value="gmvmax">TikTok GMV Max</option></select></label><label>报表账号／店铺<input id="account" value="主账号" maxlength="80"></label></div>
-<label>导入日汇总 CSV<input id="csv" type="file" accept=".csv,text/csv"></label><p id="csvHelp"></p><button id="template">下载 CSV 模板</button>
-<details><summary>手动录入</summary><form id="entry"><label>日期<input id="day" type="date" required></label><div class="grid" id="fields"></div><button>保存</button></form></details><p id="status" role="status"></p></section>
-<section><h2>报表明细</h2><div class="table"><table><thead><tr><th>日期</th><th>来源</th><th>账号</th><th>指标</th></tr></thead><tbody id="rows"></tbody></table></div></section></main>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<title>Nexis | 电商数据看板</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#142126;font:15px system-ui,sans-serif}main{max-width:1232px;margin:auto;padding:24px clamp(14px,4vw,50px) 42px}h1,h2,h3,p{margin:0}button,input,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #356ed0;outline-offset:3px}button{cursor:pointer;background:#142126;color:#fff;border:0;border-radius:10px;padding:10px 15px;font-weight:650}button.alt{background:#e9eef0;color:#203037}button:disabled{opacity:.45;cursor:not-allowed}input,select{min-height:42px;max-width:100%;border:1px solid #cdd7db;background:#fff;color:#142126;border-radius:8px;padding:8px}label{display:grid;gap:5px;font-size:13px;font-weight:650}.hero{background:#122024;color:#f4f8f5;border-radius:23px;padding:clamp(22px,5vw,52px);background-image:radial-gradient(ellipse at 100% 0%,#425838 0%,transparent 68%);display:grid;gap:12px}.eyebrow{letter-spacing:.21em;text-transform:uppercase;color:#c9f470;font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,62px);letter-spacing:-.06em;line-height:1.07}.hero p{color:#cbd9d5;line-height:1.5}.badge{display:inline-block;width:max-content;padding:5px 10px;background:#dff0c7;color:#34451c;border-radius:30px;font-size:12px;font-weight:750}.controls,.panel{background:#fff;border:1px solid #dce4e5;border-radius:18px;padding:18px;margin-top:16px}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px}.controls label{flex:1;min-width:136px;max-width:270px}.panel h2{font-size:20px}.sect-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.hint{color:#506367;font-size:13px;line-height:1.55}.mode{margin-left:auto;display:flex;gap:6px;align-items:center}.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.card{background:#f3f6f5;border:1px solid #e4ece8;border-radius:13px;padding:14px}.card strong{font-size:clamp(21px,3vw,31px);display:block;letter-spacing:-.04em;margin:5px 0;font-variant-numeric:tabular-nums}.label{font-size:13px;color:#384e50}.tiny{font-size:11px;color:#4f6264}.table{overflow:auto}table{width:100%;border-collapse:collapse;min-width:690px;font-variant-numeric:tabular-nums}caption{text-align:left;position:absolute;clip-path:inset(100%)}th,td{padding:11px 8px;border-bottom:1px solid #e9eeee;white-space:nowrap;text-align:right}th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}th{font-size:12px;color:#456065}.tag{padding:4px 8px;border-radius:20px;background:#fff0d2;color:#624716;font-size:11px}.tag.ok{background:#e6f3e3;color:#345a2b}details summary{font-weight:750;cursor:pointer}details[open] summary{margin-bottom:12px}.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin:12px 0}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#status,#cloudNote{margin-top:10px;min-height:1.5em}footer{margin:18px 2px;color:#506367;font-size:12px} @media(max-width:550px){main{padding-top:12px}.panel,.controls{padding:13px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:10px}.mode{margin-left:0}.controls label{max-width:none}}
+</style></head><body><main>
+<header class="hero"><div class="eyebrow">Nexis Global / Commerce Intelligence</div><h1>电商数据看板</h1><p>五家销售店，两家品牌推广。销售与广告分开看。</p><span class="badge" id="badge">日汇总 · 未自动同步</span></header>
+<section class="controls" aria-label="日期和显示模式">
+<label>开始日期<input type="date" id="from"></label><label>结束日期<input type="date" id="to"></label><div class="tools"><button class="alt" id="today">今天</button><button class="alt" id="week">近 7 天</button></div>
+<div class="mode"><label><span>显示模式</span><select id="mode"><option value="real">实际报表</option><option value="demo">演示数据</option></select></label></div></section>
+<section class="panel" aria-labelledby="salesTitle"><div class="sect-head"><h2 id="salesTitle">01　销售店</h2><span class="hint">店铺销售来自 Seller Center；ROAS 仅按同源广告收入与花费计算。</span></div>
+<div class="cards" id="salesCards"></div><div class="table"><table><caption>销售店分项数据</caption><thead><tr><th>店铺</th><th>店铺订单</th><th>件数</th><th>店铺销售额</th><th>GMV Max 花费</th><th>ROAS</th><th>报表</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
+<section class="panel" aria-labelledby="brandTitle"><div class="sect-head"><h2 id="brandTitle">02　品牌推广</h2><span class="hint">15 秒有效观看不等于总播放量。</span></div>
+<div class="cards" id="brandCards"></div><div class="table"><table><caption>品牌推广分项数据</caption><thead><tr><th>品牌账号</th><th>花费</th><th>曝光</th><th>总播放</th><th>15 秒有效观看</th><th>点击</th><th>报表</th></tr></thead><tbody id="brandRows"></tbody></table></div></section>
+<section class="panel"><details><summary>导入、备份与账号名称</summary>
+<p class="hint">只导入每天的汇总，不要上传顾客姓名、电话或订单明细。未填指标显示「—」，填 0 才会显示 0。</p>
+<div class="form"><label>选择账号<select id="slot"></select></label><label>账号显示名<input id="nick" maxlength="80"></label><label>报表类型<select id="src"><option value="shop">TikTok Shop 销量</option><option value="shopee">Shopee 销量</option><option value="gmvmax">TikTok GMV Max</option><option value="ads">TikTok Ads 品牌</option></select></label><label>导入 CSV<input id="file" type="file" accept=".csv,text/csv"></label></div>
+<div class="tools"><button class="alt" id="rename">保存显示名</button><button class="alt" id="tpl">下载当前 CSV 模板</button><button class="alt" id="backup">备份本机所有报表</button></div>
+<p class="hint" id="columns"></p><p id="cloudNote" class="hint">正在检查数据连接…</p><p id="status" role="status" class="hint"></p>
+</details></section><footer>Asia/Kuala_Lumpur · MYR · 选择日期后显示该期间有记录的指标；未导入的日期不会补 0。</footer></main>
 <script>
-const $ = id => document.getElementById(id);
-const definitions = {
-  orders: '订单数', units: '销量（件）', gmv: '销售额（RM）',
-  impressions: '广告曝光', clicks: '广告点击', spend: '广告费（RM）',
-  product_impressions: '商品曝光', product_clicks: '商品点击'
-};
-const sources = {
-  shopee: ['orders','units','gmv'], shop: ['orders','units','gmv'],
-  ads: ['impressions','clicks','spend'], gmvmax: ['product_impressions','product_clicks','spend']
-};
-const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kuala_Lumpur'}).format(new Date());
-const storage = 'nexis-hub-v1';
-const examples = { clients: ['示例 · 广告客户','示例 · 销量客户'], rows: [
-  {client:0,day:today,source:'ads',account:'示例',values:{impressions:2400,clicks:52,spend:27.5}},
-  {client:1,day:today,source:'shopee',account:'示例',values:{orders:9,units:12,gmv:138.9}}
-]};
-let state = examples;
-try { const saved = localStorage.getItem(storage); if (saved) state = JSON.parse(saved); }
-catch { $('status').textContent = '浏览器暂时无法读取已保存的数据。'; }
-function save(next) {
-  localStorage.setItem(storage, JSON.stringify(next));
-  state = next;
+'use strict';
+const $=id=>document.getElementById(id), types={shop:['orders','units','gmv'],shopee:['orders','units','gmv'],gmvmax:['spend','ad_gmv','ad_orders','product_impressions','product_clicks'],ads:['spend','impressions','views','views_15s','clicks']};
+const slots=Object.fromEntries(Array.from({length:7},(_,i)=>[i<5?'s'+(i+1):'b'+(i-4),i<5?'销售店 '+(i+1):'品牌 '+(i-4)]));
+const key='nexis-hub-v2', zone='Asia/Kuala_Lumpur', dateFmt=new Intl.DateTimeFormat('sv-SE',{timeZone:zone});
+let db={rows:[],names:{},extras:{}}, remote=false, localIssue='';
+const dayNow=()=>dateFmt.format(new Date()), id=r=>[r.slot,r.day,r.src].join('|');
+const dayOK=s=>{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s;};
+function migrate(v1){const extra={}, rows=[];for(let i=0;i<(v1.clients||[]).length;i++){const name=String(v1.clients[i]);if(name.startsWith('示例'))continue;for(const r of (v1.rows||[]).filter(x=>x.client===i)){if(!Object.hasOwn(types,r.source)||!dayOK(r.day))continue;const k=(r.source==='ads'?'lb':'ls')+i+'-'+encodeURIComponent(r.account||'');extra[k]=name+' / '+(r.account||'报表');rows.push({slot:k,day:r.day,src:r.source,v:r.values});}}return {rows,names:{},extras:extra};}
+try{const v2=localStorage.getItem(key),v1=localStorage.getItem('nexis-hub-v1'); if(v2)db=JSON.parse(v2);else if(v1) db=migrate(JSON.parse(v1));}catch(e){localIssue='浏览器无法读取原有记录。';}
+const demo=()=>Object.keys(slots).flatMap((s,i)=>s[0]==='s'?[{slot:s,day:dayNow(),src:'shop',v:{orders:8+i*13,units:12+i*17,gmv:318+i*155}},{slot:s,day:dayNow(),src:'gmvmax',v:{spend:31+i*11,ad_gmv:187+i*84}}]:[{slot:s,day:dayNow(),src:'ads',v:{spend:18+i*2,impressions:1550+i*143,views:850+i*55,views_15s:170+i*11,clicks:12+i}}]);
+let synced=[];
+const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+const money=n=>n==null?'—':'RM '+n.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}), num=n=>n==null?'—':n.toLocaleString('en-MY'), ratio=n=>n==null?'—':n.toFixed(2)+'×';
+const sum=(r,k)=>{const values=r.map(x=>x.v[k]).filter(n=>typeof n==='number'&&Number.isFinite(n));return values.length?values.reduce((a,b)=>a+b,0):null;};
+const roas=rows=>{const p=rows.filter(r=>Number.isFinite(r.v.spend)&&Number.isFinite(r.v.ad_gmv));const cost=sum(p,'spend');return cost>0?sum(p,'ad_gmv')/cost:null;};
+const names=()=>({...slots,...db.extras});
+const typeFor=s=>s.startsWith('b')||s.startsWith('lb')?'brand':'sales';
+function tr(body,label,vals,data){const r=el('tr'),n=el('th',label);n.scope='row';r.append(n);vals.forEach(v=>r.append(el('td',v)));const c=el('td'),badge=el('span',data?'有记录':'待接入 / 导入');badge.className='tag'+(data?' ok':'');c.append(badge);r.append(c);body.append(r);}
+function cards(parent,cs){parent.replaceChildren();for(const [label,v,coverage] of cs){const box=el('div');box.className='card';const l=el('div',label);l.className='label';const t=el('div',coverage);t.className='tiny';box.append(l,el('strong',v),t);parent.append(box);}}
+function merged(){const m=new Map(db.rows.map(r=>[id(r),r]));for(const r of synced)m.set(id(r),r);return [...m.values()];}
+function show(){
+ const mock=$('mode').value==='demo', labels=mock?slots:names(), raw=mock?demo():merged(), from=$('from').value,to=$('to').value;
+ const rows=from&&to&&from>to?[]:raw.filter(r=>(!from||r.day>=from)&&(!to||r.day<=to));
+ $('badge').textContent=mock?'演示数据 · 非真实业绩':remote?'云端报表可用 · 尚未自动同步':'本机报表 · 未自动同步';
+ $('salesRows').replaceChildren();$('brandRows').replaceChildren();
+ const sales=rows.filter(r=>r.src==='shop'||r.src==='shopee'),ads=rows.filter(r=>r.src==='ads'),gm=rows.filter(r=>r.src==='gmvmax');
+ const coverage=(rs,m)=>new Set(rs.filter(r=>m?typeof r.v[m]==='number':true).map(r=>r.slot)).size+' 个账号有记录';
+ for (const [s,label] of Object.entries(labels)){const own=rows.filter(r=>r.slot===s), n=mock?label:db.names[s]||label;
+  if(typeFor(s)==='brand'){tr($('brandRows'),n,[money(sum(own,'spend')),num(sum(own,'impressions')),num(sum(own,'views')),num(sum(own,'views_15s')),num(sum(own,'clicks'))],own.length);}
+  else{const os=own.filter(r=>r.src==='shopee'||r.src==='shop'), og=own.filter(r=>r.src==='gmvmax');tr($('salesRows'),n,[num(sum(os,'orders')),num(sum(os,'units')),money(sum(os,'gmv')),money(sum(og,'spend')),ratio(roas(og))],own.length);}
+ }
+ cards($('salesCards'),[['店铺销售额',money(sum(sales,'gmv')),coverage(sales,'gmv')],['店铺订单',num(sum(sales,'orders')),coverage(sales,'orders')],['GMV Max 花费',money(sum(gm,'spend')),coverage(gm,'spend')],['GMV Max ROAS',ratio(roas(gm)),coverage(gm.filter(r=>r.v.spend>0),'ad_gmv')+' · 同源加权']]);
+ cards($('brandCards'),[['品牌广告费',money(sum(ads,'spend')),coverage(ads,'spend')],['广告曝光',num(sum(ads,'impressions')),coverage(ads,'impressions')],['15 秒有效观看',num(sum(ads,'views_15s')),coverage(ads,'views_15s')],['广告点击',num(sum(ads,'clicks')),coverage(ads,'clicks')]]);
 }
-function add(parent, tag, value) {
-  const node = document.createElement(tag);
-  if (value !== undefined) node.textContent = value;
-  parent.append(node);
-  return node;
+function refreshSlot(keep){$('slot').replaceChildren();for(const [s,l] of Object.entries(names())){const o=el('option',db.names[s]||l);o.value=s;$('slot').append(o);}if(keep)$('slot').value=keep;$('nick').value=db.names[$('slot').value]||names()[$('slot').value];}
+function srcHelp(){const brand=typeFor($('slot').value)==='brand';for(const o of $('src').options)o.disabled=brand?o.value!=='ads':o.value==='ads';if($('src').selectedOptions[0]?.disabled)$('src').value=brand?'ads':'shop';$('columns').textContent='CSV 栏位：date,'+types[$('src').value].join(',')+'。同一账号、来源和日期重新导入会更新整行。';}
+function save(next){localStorage.setItem(key,JSON.stringify(next));db=next;}
+function dl(name,data,type){const u=URL.createObjectURL(new Blob([data],{type}));const a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);}
+function parseLine(s){if(!/^(?:"(?:[^"]|"")*"|[^",]*)(?:,(?:"(?:[^"]|"")*"|[^",]*))*$/.test(s))throw Error('CSV 格式不正确。');return s.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(x=>x.replace(/^"|"$/g,'').replace(/""/g,'"').trim());}
+function csv(text,slot,src){if(!Object.hasOwn(types,src)||!Object.hasOwn(names(),slot)||((src==='ads')!==(typeFor(slot)==='brand')))throw Error('请选择匹配的账号与报表类型。');
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(l=>l.trim());const hdr=parseLine(lines.shift()||'').map(x=>x.toLowerCase());if(!lines.length||lines.length>365||!hdr.includes('date')||!types[src].some(k=>hdr.includes(k))||new Set(hdr).size!==hdr.length)throw Error('CSV 须包含 date、一栏或以上指标及 1–365 行数据。');
+ const rows=lines.map((line,i)=>{const vals=parseLine(line);const date=vals[hdr.indexOf('date')];if(vals.length!==hdr.length||!dayOK(date))throw Error('第 '+(i+2)+' 行日期或栏数不正确。');const v={};for(const k of types[src]){const a=vals[hdr.indexOf(k)];if(a==null||a==='')continue;const n=Number(a);if(!/^(?:\d+)(?:\.\d{1,2})?$/.test(a)||!Number.isFinite(n)||n>1e12||(!['gmv','spend','ad_gmv'].includes(k)&&!Number.isInteger(n)))throw Error('第 '+(i+2)+' 行 '+k+' 无效。');v[k]=n;}if(!Object.keys(v).length)throw Error('第 '+(i+2)+' 行没有指标。');return {slot,day:date,src,v};});
+ if(new Set(rows.map(id)).size!==rows.length)throw Error('CSV 有重复日期，请先汇总。');return rows;
 }
-function renderClients(selected = 0) {
-  $('client').replaceChildren();
-  state.clients.forEach((name,index) => { add($('client'),'option',name).value = index; });
-  $('client').value = selected;
-}
-function renderFields() {
-  const keys = sources[$('source').value];
-  $('csvHelp').textContent = 'CSV 栏位：date,' + keys.join(',') + '。同一客户、账号、来源和日期的记录会更新。';
-  $('fields').replaceChildren();
-  keys.forEach(key => {
-    const field = add(add($('fields'),'label',definitions[key]),'input');
-    Object.assign(field,{name:key,type:'number',min:'0',step:['gmv','spend'].includes(key)?'0.01':'1',required:true});
-  });
-}
-const format = n => n.toLocaleString('en-MY',{maximumFractionDigits:2});
-function render() {
-  const rows = state.rows.filter(r => r.client === Number($('client').value) &&
-    (!$('from').value || r.day >= $('from').value) && (!$('to').value || r.day <= $('to').value));
-  $('rows').replaceChildren();
-  $('metrics').replaceChildren();
-  const totals = {};
-  for (const row of rows.sort((a,b) => b.day.localeCompare(a.day))) {
-    const tr = add($('rows'),'tr');
-    const label = $('source').querySelector('option[value="' + row.source + '"]').textContent;
-    const details = Object.entries(row.values).map(([k,v]) => definitions[k] + ' ' + format(v));
-    [row.day,label,row.account,details.join(' · ')].forEach(value => add(tr,'td',value));
-    for (const [key,value] of Object.entries(row.values)) totals[key] = (totals[key] || 0) + value;
-  }
-  if (!rows.length) add($('metrics'),'p','这个日期范围还没有报表。');
-  for (const [key,value] of Object.entries(totals)) {
-    const card = add($('metrics'),'div');
-    card.className = 'metric';
-    add(card,'span',definitions[key]);
-    add(card,'strong',format(value));
-  }
-}
-function buildRow(day, raw) {
-  const date = new Date(day + 'T00:00:00Z');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(+date) || date.toISOString().slice(0,10) !== day) throw Error('日期必须是有效的 YYYY-MM-DD。');
-  const source = $('source').value;
-  const account = $('account').value.trim();
-  if (!account) throw Error('请输入账号或店铺名称。');
-  const values = {};
-  for (const key of sources[source]) {
-    const value = Number(raw[key]);
-    if (!String(raw[key] ?? '').trim() || !Number.isFinite(value) || value < 0 || (!['gmv','spend'].includes(key) && !Number.isSafeInteger(value))) throw Error(definitions[key] + ' 格式不正确。');
-    values[key] = value;
-  }
-  return {client:Number($('client').value),day,source,account,values};
-}
-function storeRows(records) {
-  const key = ({client,day,source,account}) => JSON.stringify([client,day,source,account]);
-  const map = new Map(state.rows.map(row => [key(row),row]));
-  for (const row of records) map.set(key(row),row);
-  save({...state,rows:[...map.values()]});
-  render();
-  $('status').textContent = '已保存 ' + records.length + ' 行。';
-}
-$('add').onsubmit = event => {
-  event.preventDefault();
-  const name = $('name').value.trim();
-  if (!name || state.clients.includes(name)) { $('status').textContent = '请输入未使用的客户名称。'; return; }
-  try { save({...state,clients:[...state.clients,name]}); renderClients(state.clients.length-1); render(); event.target.reset(); }
-  catch (error) { $('status').textContent = error.message; }
-};
-$('entry').onsubmit = event => {
-  event.preventDefault();
-  try { storeRows([buildRow($('day').value,Object.fromEntries(new FormData(event.target)))]); }
-  catch (error) { $('status').textContent = error.message; }
-};
-function csvFields(line) {
-  if (!/^(?:"(?:[^"]|"")*"|[^",]*)(?:,(?:"(?:[^"]|"")*"|[^",]*))*$/.test(line)) throw Error('CSV 格式不正确。');
-  return line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(field => field.replace(/^"|"$/g,'').replace(/""/g,'"').trim());
-}
-$('csv').onchange = async event => {
-  const file = event.target.files[0];
-  if (!file) return;
-  try {
-    if (file.size > 2_000_000) throw Error('CSV 请小于 2 MB。');
-    const customer = $('client').value, source = $('source').value, account = $('account').value;
-    const lines = (await file.text()).trim().split(/\r?\n/).filter(line => line.trim());
-    if (customer !== $('client').value || source !== $('source').value || account !== $('account').value) throw Error('客户或来源已改变，请重新导入。');
-    const headers = csvFields(lines.shift() || '');
-    if (!['date',...sources[source]].every(key => headers.includes(key)) || new Set(headers).size !== headers.length || !lines.length) throw Error('CSV 栏位或数据缺失，请参考模板。');
-    const records = lines.map((line,index) => {
-      try {
-        const fields = csvFields(line);
-        if (fields.length !== headers.length) throw Error('栏位数量不符。');
-        const raw = Object.fromEntries(headers.map((key,i) => [key,fields[i]]));
-        return buildRow(raw.date,raw);
-      } catch (error) { throw Error('第 ' + (index+2) + ' 行：' + error.message); }
-    });
-    storeRows(records);
-  } catch (error) { $('status').textContent = error.message; }
-  finally { event.target.value = ''; }
-};
-$('template').onclick = () => {
-  const keys = sources[$('source').value];
-  const csv = ['date',...keys].join(',')+'\n';
-  const url = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-  const link = document.createElement('a');
-  Object.assign(link,{href:url,download:'nexis-'+$('source').value+'.csv'});
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url),1000);
-};
-$('source').onchange = renderFields;
-for (const id of ['client','from','to']) $(id).onchange = render;
-$('day').value = today;
-renderClients();
-renderFields();
-render();
-</script></html>
+async function checkRemote(){try{const r=await fetch('/api/nexis-dashboard',{cache:'no-store'});if(!r.ok)throw Error();const x=await r.json();if(!Array.isArray(x.rows))throw Error();synced=x.rows;remote=true;$('cloudNote').textContent='私有云端可用。七个默认账号的日汇总可上传并在其他已登录设备查看。';}catch{$('cloudNote').textContent='未连接私有云端：导入仅保存在这个浏览器。';}show();}
+$('file').onchange=async e=>{const f=e.target.files[0], s=$('slot').value,src=$('src').value;if(!f)return;try{if(f.size>500000)throw Error('CSV 不可超过 500 KB。');const rows=csv(await f.text(),s,src), local=new Map(db.rows.map(r=>[id(r),r]));for(const r of rows)local.set(id(r),r);save({...db,rows:[...local.values()]});$('mode').value='real';$('from').value=rows.map(r=>r.day).sort()[0];$('to').value=rows.map(r=>r.day).sort().at(-1);show();
+ let msg='已保存 '+rows.length+' 行到本机。';if(remote&&Object.hasOwn(slots,s)){try{const r=await fetch('/api/nexis-dashboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rows})});if(!r.ok)throw Error();msg+=' 已更新私有云端。';await checkRemote();}catch{msg+=' 云端写入失败，重新导入可重试。';}}$('status').textContent=msg;}catch(err){$('status').textContent=err.message;}finally{e.target.value='';}};
+$('rename').onclick=()=>{const s=$('slot').value,n=$('nick').value.trim();if(!n){$('status').textContent='请输入显示名。';return;}try{save({...db,names:{...db.names,[s]:n}});refreshSlot(s);show();$('status').textContent='已保存本机显示名。';}catch(e){$('status').textContent=e.message;}};
+$('tpl').onclick=()=>dl('nexis-'+$('src').value+'-template.csv','date,'+types[$('src').value].join(',')+'\n','text/csv;charset=utf-8');
+$('backup').onclick=()=>dl('nexis-backup-'+dayNow()+'.json',JSON.stringify(db,null,2),'application/json');
+$('slot').onchange=()=>{ $('nick').value=db.names[$('slot').value]||names()[$('slot').value];srcHelp();};$('src').onchange=srcHelp;
+for(const x of ['from','to','mode'])$(x).onchange=show;
+$('today').onclick=()=>{$('from').value=$('to').value=dayNow();show();};
+$('week').onclick=()=>{const d=new Date(dayNow()+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-6);$('from').value=d.toISOString().slice(0,10);$('to').value=dayNow();show();};
+refreshSlot();srcHelp();$('status').textContent=localIssue;$('today').click();if(/^https?:$/.test(location.protocol))checkRemote();else $('cloudNote').textContent='离线预览：导入仅保存在当前浏览器。';
+</script></body></html>
