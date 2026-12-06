@@ -2,37 +2,43 @@
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
 <title>Nexis | 电商数据看板</title><style>
 *{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#142126;font:15px system-ui,sans-serif}main{max-width:1232px;margin:auto;padding:24px clamp(14px,4vw,50px) 42px}h1,h2,h3,p{margin:0}button,input,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #356ed0;outline-offset:3px}button{cursor:pointer;background:#142126;color:#fff;border:0;border-radius:10px;padding:10px 15px;font-weight:650}button.alt{background:#e9eef0;color:#203037}button:disabled{opacity:.45;cursor:not-allowed}input,select{min-height:42px;max-width:100%;border:1px solid #cdd7db;background:#fff;color:#142126;border-radius:8px;padding:8px}label{display:grid;gap:5px;font-size:13px;font-weight:650}.hero{background:#122024;color:#f4f8f5;border-radius:23px;padding:clamp(22px,5vw,52px);background-image:radial-gradient(ellipse at 100% 0%,#425838 0%,transparent 68%);display:grid;gap:12px}.eyebrow{letter-spacing:.21em;text-transform:uppercase;color:#c9f470;font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,62px);letter-spacing:-.06em;line-height:1.07}.hero p{color:#cbd9d5;line-height:1.5}.badge{display:inline-block;width:max-content;padding:5px 10px;background:#dff0c7;color:#34451c;border-radius:30px;font-size:12px;font-weight:750}.controls,.panel{background:#fff;border:1px solid #dce4e5;border-radius:18px;padding:18px;margin-top:16px}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px}.controls label{flex:1;min-width:136px;max-width:270px}.panel h2{font-size:20px}.sect-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.hint{color:#506367;font-size:13px;line-height:1.55}.mode{margin-left:auto;display:flex;gap:6px;align-items:center}.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.card{background:#f3f6f5;border:1px solid #e4ece8;border-radius:13px;padding:14px}.card strong{font-size:clamp(21px,3vw,31px);display:block;letter-spacing:-.04em;margin:5px 0;font-variant-numeric:tabular-nums}.label{font-size:13px;color:#384e50}.tiny{font-size:11px;color:#4f6264}.table{overflow:auto}table{width:100%;border-collapse:collapse;min-width:690px;font-variant-numeric:tabular-nums}caption{text-align:left;position:absolute;clip-path:inset(100%)}th,td{padding:11px 8px;border-bottom:1px solid #e9eeee;white-space:nowrap;text-align:right}th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}th{font-size:12px;color:#456065}.tag{padding:4px 8px;border-radius:20px;background:#fff0d2;color:#624716;font-size:11px}.tag.ok{background:#e6f3e3;color:#345a2b}details summary{font-weight:750;cursor:pointer}details[open] summary{margin-bottom:12px}.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin:12px 0}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#status,#cloudNote{margin-top:10px;min-height:1.5em} .tag.late{background:#f9dada;color:#711a1a} footer{margin:18px 2px;color:#506367;font-size:12px} @media(max-width:550px){main{padding-top:12px}.panel,.controls{padding:13px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:10px}.mode{margin-left:0}.controls label{max-width:none}}
+
+.frontNav{display:flex;gap:10px;margin-top:14px}.frontNav button{flex:1;min-height:48px;background:#fff;color:#142126;border:1px solid #c9d8d7}.frontNav [aria-pressed="true"]{background:#142126;color:white;border-color:#142126}
+.hero{padding:clamp(18px,4vw,35px);gap:7px}.hero h1{font-size:clamp(30px,6vw,47px)}.startPanel{border-top:4px solid #a9cd55}.startPanel h2{font-size:23px}.subpanel{background:#f8faf9;margin:10px 0;padding:10px 13px;border-radius:11px}.manageNav{margin-top:16px;text-align:right}.manageNav button{background:transparent;color:#40565b;text-decoration:underline;border:0;font-weight:550;padding:7px}.controlSelect{max-width:320px}.focusCard{margin-top:8px}.focusCard strong{font-size:clamp(20px,4vw,31px)}.quiet{font-size:12px;color:#4f6264;margin-top:10px}
+@media(max-width:550px){.frontNav{position:sticky;top:0;padding:6px 0;background:#edf1f3;z-index:2}.startPanel .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.startPanel .cards .card:first-child{grid-column:1/-1}.hero p{display:none}}
 </style></head><body><main>
-<header class="hero"><div class="eyebrow">Nexis Global / Commerce Intelligence</div><h1>电商数据看板</h1><p>7 家客户与 3 间自营店。广告、原帖、店铺业绩和待处理订单分开看。</p><span class="badge" id="badge">日汇总 · 未自动同步</span></header>
-<section class="controls" aria-label="日期和显示模式">
-<label>开始日期<input type="date" id="from"></label><label>结束日期<input type="date" id="to"></label><div class="tools"><button class="alt" id="today">今天</button><button class="alt" id="week">近 7 天</button></div>
-<label>客户<select id="acctFilter"><option value="">全部账号</option></select></label><div class="mode"><label><span>显示模式</span><select id="mode"><option value="real">实际报表</option><option value="demo">演示数据</option></select></label></div></section>
-<section class="panel" aria-labelledby="ownTitle"><div class="sect-head"><h2 id="ownTitle">自营店 · BigSeller 订单工作台</h2><span class="hint">新订单按日；待处理订单用每个店最新快照，不跨天累加。</span></div>
-<div class="cards" id="ownCards"></div><div class="table"><table><caption>自营三店订单与广告</caption><thead><tr><th>店铺</th><th>店铺订单</th><th>广告花费</th><th>新订单（分日期合计）</th><th>待处理（最新快照）</th><th>待处理快照日期</th></tr></thead><tbody id="ownRows"></tbody></table></div>
-<details><summary>查看每天的订单记录</summary><p class="hint">仅保存日汇总，不保存买家资料、运单或打印文件；三个平台各自显示。</p><div class="table"><table><caption>订单中台日明细</caption><thead><tr><th>来源店铺</th><th>马来西亚日期</th><th>当天新订单</th><th>当天记录的待处理</th></tr></thead><tbody id="queueRows"></tbody></table></div></details></section>
-<section class="panel" aria-labelledby="dispatchTitle"><div class="sect-head"><h2 id="dispatchTitle">待发货 · 物流与到期时间</h2><span class="hint">马来西亚时间（UTC+8） · 按最早发货截止排序</span></div>
+<header class="hero"><div class="eyebrow">Nexis Global / Commerce Intelligence</div><h1>Nexis 店铺工作台</h1><p>先处理自己的订单，有需要再查看客户广告。</p><span class="badge" id="badge">日汇总 · 未自动同步</span></header>
+<nav class="frontNav" aria-label="主要功能"><button id="goOrders" aria-pressed="true">今天要发的单</button><button id="goClients" aria-pressed="false">客户广告</button></nav>
+<section id="ordersView" aria-label="自营订单">
+<div class="panel startPanel"><div class="sect-head"><h2>先看待发货</h2><span class="hint">自营 Shopee · TikTok Shop · Lazada</span></div><div class="cards" id="todayCards"></div><p class="hint" id="todayHint"></p></div><details class="panel" aria-labelledby="dispatchTitle"><summary id="dispatchTitle">查看哪一单先发</summary><div class="sect-head"><span class="hint">马来西亚时间（UTC+8） · 按最早发货截止排序</span></div>
 <p class="hint" id="dispatchStatus" role="status"></p>
 <div class="controls" style="box-shadow:none;margin:10px 0;padding:12px"><label>自营店<select id="dispatchShop"><option value="">三个平台</option><option value="own_s">Shopee</option><option value="own_t">TikTok Shop</option><option value="own_l">Lazada</option></select></label><label>物流方式<select id="dispatchChannel"><option value="">全部物流</option><option>SPX Express</option><option>Collection Point</option><option>Pos Malaysia</option><option>Instant</option><option>其他</option></select></label><label>截止提醒<select id="dispatchUrgency"><option value="">全部</option><option value="urgent">6 小时内到期</option><option value="late">已过截止</option><option value="unknown">到期时间未核实</option></select></label></div>
 <div class="cards" id="dispatchCards"></div><div class="table"><table><caption>待发货订单物流、下单时间和截止时间</caption><thead><tr><th>店铺</th><th>物流方式（保留原名）</th><th>下单时间</th><th>付款时间</th><th>发货截止（Expire）</th><th>截止状态</th></tr></thead><tbody id="dispatchRows"></tbody></table></div>
-<details><summary>导入 BigSeller 物流快照</summary><p class="hint">只存本机。选店后导入这间店当前待处理的完整快照，新快照会替换旧快照。不要上传买家姓名、电话、地址、订单号或运单号。</p><div class="form"><label>导入到<select id="dispatchImportShop"><option value="own_s">Shopee</option><option value="own_t">TikTok Shop</option><option value="own_l">Lazada</option></select></label><label>上传 CSV<input id="dispatchFile" type="file" accept=".csv,text/csv"></label></div><div class="tools"><button class="alt" id="dispatchTemplate">下载物流 CSV 模板</button></div><p class="hint">字段：order_time,paid_time,expire_time,logistics；时间格式 YYYY-MM-DD HH:mm，可留空，不用付款时间替代下单时间。</p><p id="dispatchImportStatus" role="status" class="hint"></p></details></section>
-<section class="panel" aria-labelledby="salesTitle"><div class="sect-head"><h2 id="salesTitle">01　销售店</h2><span class="hint">店铺销售来自 Seller Center；ROAS 仅按同源广告收入与花费计算。</span></div>
-<div class="cards" id="salesCards"></div><div class="table"><table><caption>销售店分项数据</caption><thead><tr><th>店铺</th><th>店铺订单</th><th>件数</th><th>店铺销售额</th><th>GMV Max 花费</th><th>ROAS</th><th>报表</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
-<section class="panel" aria-labelledby="brandTitle"><div class="sect-head"><h2 id="brandTitle">02　Ads Manager 付费视频</h2><span class="hint">15 秒有效观看不等于总播放量。</span></div>
-<div class="cards" id="brandCards"></div><div class="table"><table><caption>品牌推广分项数据</caption><thead><tr><th>品牌账号</th><th>花费</th><th>曝光</th><th>总播放</th><th>15 秒有效观看</th><th>点击</th><th>报表</th></tr></thead><tbody id="brandRows"></tbody></table></div><details><summary>Campaign 级付费指标</summary><p class="hint">按日期记录 Ads Manager 中的 Campaign。明细独立显示，不与账户日汇总重复相加。</p>
+<details><summary>导入 BigSeller 物流快照</summary><p class="hint">只存本机。选店后导入这间店当前待处理的完整快照，新快照会替换旧快照。不要上传买家姓名、电话、地址、订单号或运单号。</p><div class="form"><label>导入到<select id="dispatchImportShop"><option value="own_s">Shopee</option><option value="own_t">TikTok Shop</option><option value="own_l">Lazada</option></select></label><label>上传 CSV<input id="dispatchFile" type="file" accept=".csv,text/csv"></label></div><div class="tools"><button class="alt" id="dispatchTemplate">下载物流 CSV 模板</button></div><p class="hint">字段：order_time,paid_time,expire_time,logistics；时间格式 YYYY-MM-DD HH:mm，可留空，不用付款时间替代下单时间。</p><p id="dispatchImportStatus" role="status" class="hint"></p></details></details>
+<details class="panel" aria-labelledby="ownTitle"><summary id="ownTitle">查看订单和广告费明细</summary><div class="sect-head"><span class="hint">新订单按日；待处理订单用每个店最新快照，不跨天累加。</span></div>
+<div class="cards" id="ownCards"></div><div class="table"><table><caption>自营三店订单与广告</caption><thead><tr><th>店铺</th><th>店铺订单</th><th>广告花费</th><th>新订单（分日期合计）</th><th>待处理（最新快照）</th><th>待处理快照日期</th></tr></thead><tbody id="ownRows"></tbody></table></div>
+<details><summary>查看每天的订单记录</summary><p class="hint">仅保存日汇总，不保存买家资料、运单或打印文件；三个平台各自显示。</p><div class="table"><table><caption>订单中台日明细</caption><thead><tr><th>来源店铺</th><th>马来西亚日期</th><th>当天新订单</th><th>当天记录的待处理</th></tr></thead><tbody id="queueRows"></tbody></table></div></details></details>
+</section><section id="clientsView" aria-label="客户广告" hidden><section class="controls" aria-label="日期和显示模式">
+<div class="tools"><button class="alt" id="today">今天</button><button class="alt" id="week">近 7 天</button></div><details class="subpanel"><summary>其他日期</summary><label>开始日期<input type="date" id="from"></label><label>结束日期<input type="date" id="to"></label></details>
+<label class="controlSelect">你要看哪一家？<select id="acctFilter"><option value="">选择一家客户</option></select></label><div class="mode" id="demoSwitch" hidden><label><span>显示模式</span><select id="mode"><option value="real">实际报表</option><option value="demo">演示数据</option></select></label></div></section>
+<div id="chooseHint" class="panel"><h2>选一家客户开始</h2><p class="hint">默认先看曝光、观看和广告费。要看店铺或原帖，再展开下方。</p></div><div id="clientResult" hidden><section class="panel" aria-labelledby="brandTitle"><div class="sect-head"><h2 id="brandTitle">付费视频表现</h2><span class="hint">15 秒有效观看不等于总播放量。</span></div>
+<div class="cards" id="brandCards"></div><div class="table"><table><caption>付费视频报表</caption><thead><tr><th>品牌账号</th><th>花费</th><th>曝光</th><th>总播放</th><th>15 秒有效观看</th><th>点击</th><th>报表</th></tr></thead><tbody id="brandRows"></tbody></table></div><details><summary>Campaign 级付费指标</summary><p class="hint">按日期记录 Ads Manager 中的 Campaign。明细独立显示，不与账户日汇总重复相加。</p>
 <form id="paidForm"><div class="form"><label>账号<select id="paidSlot"></select></label><label>Campaign 名称或 ID<input id="paidName" maxlength="100" required></label><label>报表日期<input id="paidDate" type="date" required></label><label>曝光<input id="paidImp" type="number" min="0" step="1" required></label><label>花费（RM）<input id="paidSpend" type="number" min="0" step="0.01"></label><label>15 秒有效观看<input id="paidViews" type="number" min="0" step="1"></label><label>日预算（RM）<input id="paidBudget" type="number" min="0.01" step="0.01"></label></div><button>保存本机 Campaign 指标</button></form>
 <p id="paidStatus" role="status" class="hint"></p><div class="table"><table><caption>Campaign 日明细</caption><thead><tr><th>Campaign</th><th>账号</th><th>日期</th><th>曝光</th><th>花费</th><th>15 秒观看</th><th>日预算</th></tr></thead><tbody id="paidRows"></tbody></table></div></details></section>
+<details class="panel"><summary>更多数据：店铺、GMV Max 和原帖</summary><section class="panel" aria-labelledby="salesTitle"><div class="sect-head"><h2 id="salesTitle">01　销售店</h2><span class="hint">店铺销售来自 Seller Center；ROAS 仅按同源广告收入与花费计算。</span></div>
+<div class="cards" id="salesCards"></div><div class="table"><table><caption>销售店分项数据</caption><thead><tr><th>店铺</th><th>店铺订单</th><th>件数</th><th>店铺销售额</th><th>GMV Max 花费</th><th>ROAS</th><th>报表</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
 <section class="panel" aria-labelledby="organicTitle"><div class="sect-head"><h2 id="organicTitle">03　TikTok 账号与原帖</h2><span class="hint">这里是账号报表，不与广告曝光或付费观看相加。</span></div>
 <div class="cards" id="organicCards"></div><div class="table"><table><caption>TikTok 账号表现</caption><thead><tr><th>账号</th><th>帖子播放</th><th>主页浏览</th><th>互动</th><th>报表</th></tr></thead><tbody id="organicRows"></tbody></table></div>
 <details><summary>视频素材库</summary><p class="hint">可以登记原帖，并在广告管理中选用。手动登记不代表已获 Spark Ads 授权。</p>
 <form id="assetForm"><div class="form"><label>视频所属账号<select id="assetSlot"></select></label><label>视频名称<input id="assetTitle" required maxlength="100"></label><label>完整 TikTok 原帖链接<input id="assetUrl" type="url" required placeholder="https://www.tiktok.com/@账号/video/…"></label></div><button>存入本机素材库</button></form><p id="assetStatus" role="status" class="hint"></p><ul id="assetList"></ul></details></section>
-<section class="panel" aria-labelledby="actionsTitle"><div class="sect-head"><h2 id="actionsTitle">04　广告管理</h2><span class="tag">草稿模式 · 不会修改 TikTok</span></div>
+</details><details class="panel"><summary>广告操作（只存草稿）</summary><section class="panel" aria-labelledby="actionsTitle"><div class="sect-head"><h2 id="actionsTitle">04　广告管理</h2><span class="tag">草稿模式 · 不会修改 TikTok</span></div>
 <p class="hint">广告费是已经花掉的钱；要停止后续花费，请在平台暂停投放。暂停不等于删除。</p>
 <form id="change"><div class="form"><label>投放账号<select id="changeSlot"></select></label><label>层级<select id="level"><option>广告系列</option><option>广告组</option><option>单条广告</option></select></label><label>广告名称或 ID<input id="campaign" maxlength="100" required placeholder="从 Ads Manager 核对"></label><label>准备操作<select id="actionType"><option value="pause">暂停投放</option><option value="resume">恢复投放</option><option value="budget">调整日预算</option><option value="creative">选视频准备投放</option></select></label></div><div class="form" id="creativeField" hidden><label>TikTok 原帖<select id="assetPick"></select></label></div>
 <div id="budgetFields" class="form" hidden><label>目前日预算（RM，选填）<input id="oldBudget" type="number" min="0.01" step="0.01"></label><label>拟设日预算（RM）<input id="newBudget" type="number" min="0.01" max="1000000" step="0.01"></label></div>
 <div class="tools"><button type="submit">预览变更草稿</button><a id="adsLink" rel="noopener noreferrer" target="_blank" href="https://ads.tiktok.com/">打开 Ads Manager</a></div></form>
 <p id="actionStatus" class="hint" role="status"></p><div id="actionDraft" hidden class="card" style="margin-top:12px"><div class="label">请核对账号、对象和变更</div><p id="draftText" style="margin:8px 0"></p><button id="saveDraft" type="button">保存本机草稿</button></div>
 <details style="margin-top:12px"><summary>本机草稿记录</summary><ul id="draftLog"></ul></details></section>
-<section class="panel"><details><summary>导入、备份与账号名称</summary>
+</details></div></section><div class="manageNav"><button id="settingsBtn" aria-expanded="false">设置与导入</button></div><section id="settingsView" class="panel" hidden><details open><summary>导入、备份与账号名称</summary>
 <p class="hint">只导入每天的汇总，不要上传顾客姓名、电话或订单明细。未填指标显示「—」，填 0 才会显示 0。</p>
 <div class="form"><label>选择账号<select id="slot"></select></label><label>账号显示名<input id="nick" maxlength="80"></label><label>报表类型<select id="src"><option value="shop">TikTok Shop 销量</option><option value="shopee">Shopee 销量</option><option value="gmvmax">TikTok GMV Max</option><option value="ads">Ads Manager 付费视频</option><option value="organic">TikTok 账号日汇总</option><option value="shopee_ads">Shopee 广告费</option><option value="lazada">Lazada 店铺订单</option><option value="fulfillment">自营订单中台：新单 / 待处理</option></select></label><label>导入 CSV<input id="file" type="file" accept=".csv,text/csv"></label></div>
 <div class="tools"><button class="alt" id="rename">保存显示名</button><button class="alt" id="tpl">下载当前 CSV 模板</button><button class="alt" id="backup">备份本机所有报表</button></div>
@@ -101,7 +107,7 @@ $('week').onclick=()=>{const d=new Date(dayNow()+'T00:00:00Z');d.setUTCDate(d.ge
 
 const isOwn=s=>s==='own_s'||s==='own_t'||s==='own_l';
 function canSource(s,src){if(s==='own_l')return ['lazada','fulfillment'].includes(src);if(s==='own_s')return ['shopee','shopee_ads','fulfillment'].includes(src);if(s==='own_t')return ['shop','gmvmax','ads','organic','fulfillment'].includes(src);if(typeFor(s)==='brand')return ['ads','organic'].includes(src);return ['shop','shopee','gmvmax','ads','organic'].includes(src);}
-function renderOwn(rows,selected){
+function renderOwn(rows,selected){drawToday();
  const out=$('ownRows'),daily=$('queueRows');out.replaceChildren();daily.replaceChildren();const chosen=['own_s','own_t','own_l'].filter(x=>!selected||x===selected);
  const stats=[];
  for(const s of chosen){const own=rows.filter(r=>r.slot===s), queue=own.filter(r=>r.src==='fulfillment').sort((a,b)=>b.day.localeCompare(a.day)),latest=queue.find(r=>Number.isFinite(r.v.pending_orders));
@@ -156,9 +162,9 @@ function fillExtra(){
  const options=Object.entries(names());
  for(const name of ['acctFilter','assetSlot','paidSlot']){
    const dest=$(name),previous=dest.value;dest.replaceChildren();
-   if(name==='acctFilter'){const option=el('option','全部账号');option.value='';dest.append(option);}
-   for(const [s,l] of options){const o=el('option',db.names[s]||l);o.value=s;dest.append(o);}
-   if(Object.hasOwn(names(),previous))dest.value=previous;
+   if(name==='acctFilter'){const option=el('option','选择一家客户');option.value='';dest.append(option);}
+   for(const [s,l] of options){if(name==='acctFilter'&&isOwn(s))continue;const o=el('option',db.names[s]||l);o.value=s;dest.append(o);}
+   if([...dest.options].some(o=>o.value===previous))dest.value=previous;
  }
  fillAssets();
 }
@@ -192,7 +198,7 @@ $('paidForm').onsubmit=e=>{e.preventDefault();const slot=$('paidSlot').value,day
  try{save({...db,paid:[r,...(db.paid||[]).filter(v=>v.slot!==slot||v.day!==day||v.target!==target)]});
  $('mode').value='real';$('acctFilter').value=slot;$('from').value=$('to').value=day;show();$('paidStatus').textContent='已保存本机 Campaign 明细；未修改投放。';}catch(err){$('paidStatus').textContent=err.message;}
 };
-$('acctFilter').onchange=show;
+$('acctFilter').onchange=()=>{show();if(typeof updateFront==='function')updateFront();};
 $('paidDate').value=dayNow();
 uiReady=true;fillExtra();show();
 
@@ -256,5 +262,38 @@ $('dispatchFile').onchange=async e=>{
  catch(error){$('dispatchImportStatus').textContent=error.message;}finally{e.target.value='';}
 };
 showDispatch();setInterval(()=>showDispatch(),60000);
+
+
+var simpleActive='orders', previousClient='';
+function drawToday(){
+ const root=$('todayCards'), note=$('todayHint');if(!root||!note)return;
+ // Homepage never substitutes a different date for today. Offline previews may explicitly pin the snapshot date.
+ const day=typeof homeSnapshotDay==='string'?homeSnapshotDay:dayNow();
+ const all=merged().filter(r=>r.src==='fulfillment'&&r.day===day);
+ const cardsData=['own_s','own_t','own_l'].map(s=>{
+  const r=all.find(x=>x.slot===s), count=r?.v.pending_orders, n=db.names[s]||names()[s];
+  const times=(db.dispatch?.[s]?.rows||[]).map(x=>x.expire).filter(Boolean).sort();
+  const source=count==null?'待接入':(times[0]?'快照截止 '+times[0].slice(5):'待发数快照');
+  return [n,num(count),source];
+ });
+ cards(root,cardsData);
+ note.textContent='待发货 · '+day+'（马来西亚时间）'+(typeof homeSnapshotDay==='string'?' · 当时快照，不是实时':' · 未接入或缺报表显示「—」');
+}
+function updateFront(){
+ const showing=!!$('acctFilter').value;$('chooseHint').hidden=showing;$('clientResult').hidden=!showing;
+}
+function switchFront(mode){
+ if(simpleActive==='clients')previousClient=$('acctFilter').value;
+ simpleActive=mode;
+ $('ordersView').hidden=mode!=='orders';$('clientsView').hidden=mode!=='clients';
+ $('goOrders').setAttribute('aria-pressed',String(mode==='orders'));$('goClients').setAttribute('aria-pressed',String(mode==='clients'));
+ $('acctFilter').value=mode==='clients'?previousClient:'';
+ $('settingsBtn').setAttribute('aria-expanded','false');$('settingsView').hidden=true;
+ updateFront();show();
+}
+$('goOrders').onclick=()=>switchFront('orders');
+$('goClients').onclick=()=>switchFront('clients');
+$('settingsBtn').onclick=()=>{const s=$('settingsView');s.hidden=!s.hidden;$('settingsBtn').setAttribute('aria-expanded',String(!s.hidden));};
+updateFront();drawToday();
 
 </script></body></html>
