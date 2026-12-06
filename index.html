@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
 <title>Nexis | 电商数据看板</title><style>
-*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#142126;font:15px system-ui,sans-serif}main{max-width:1232px;margin:auto;padding:24px clamp(14px,4vw,50px) 42px}h1,h2,h3,p{margin:0}button,input,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #356ed0;outline-offset:3px}button{cursor:pointer;background:#142126;color:#fff;border:0;border-radius:10px;padding:10px 15px;font-weight:650}button.alt{background:#e9eef0;color:#203037}button:disabled{opacity:.45;cursor:not-allowed}input,select{min-height:42px;max-width:100%;border:1px solid #cdd7db;background:#fff;color:#142126;border-radius:8px;padding:8px}label{display:grid;gap:5px;font-size:13px;font-weight:650}.hero{background:#122024;color:#f4f8f5;border-radius:23px;padding:clamp(22px,5vw,52px);background-image:radial-gradient(ellipse at 100% 0%,#425838 0%,transparent 68%);display:grid;gap:12px}.eyebrow{letter-spacing:.21em;text-transform:uppercase;color:#c9f470;font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,62px);letter-spacing:-.06em;line-height:1.07}.hero p{color:#cbd9d5;line-height:1.5}.badge{display:inline-block;width:max-content;padding:5px 10px;background:#dff0c7;color:#34451c;border-radius:30px;font-size:12px;font-weight:750}.controls,.panel{background:#fff;border:1px solid #dce4e5;border-radius:18px;padding:18px;margin-top:16px}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px}.controls label{flex:1;min-width:136px;max-width:270px}.panel h2{font-size:20px}.sect-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.hint{color:#506367;font-size:13px;line-height:1.55}.mode{margin-left:auto;display:flex;gap:6px;align-items:center}.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.card{background:#f3f6f5;border:1px solid #e4ece8;border-radius:13px;padding:14px}.card strong{font-size:clamp(21px,3vw,31px);display:block;letter-spacing:-.04em;margin:5px 0;font-variant-numeric:tabular-nums}.label{font-size:13px;color:#384e50}.tiny{font-size:11px;color:#4f6264}.table{overflow:auto}table{width:100%;border-collapse:collapse;min-width:690px;font-variant-numeric:tabular-nums}caption{text-align:left;position:absolute;clip-path:inset(100%)}th,td{padding:11px 8px;border-bottom:1px solid #e9eeee;white-space:nowrap;text-align:right}th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}th{font-size:12px;color:#456065}.tag{padding:4px 8px;border-radius:20px;background:#fff0d2;color:#624716;font-size:11px}.tag.ok{background:#e6f3e3;color:#345a2b}details summary{font-weight:750;cursor:pointer}details[open] summary{margin-bottom:12px}.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin:12px 0}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#status,#cloudNote{margin-top:10px;min-height:1.5em}footer{margin:18px 2px;color:#506367;font-size:12px} @media(max-width:550px){main{padding-top:12px}.panel,.controls{padding:13px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:10px}.mode{margin-left:0}.controls label{max-width:none}}
+*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#142126;font:15px system-ui,sans-serif}main{max-width:1232px;margin:auto;padding:24px clamp(14px,4vw,50px) 42px}h1,h2,h3,p{margin:0}button,input,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #356ed0;outline-offset:3px}button{cursor:pointer;background:#142126;color:#fff;border:0;border-radius:10px;padding:10px 15px;font-weight:650}button.alt{background:#e9eef0;color:#203037}button:disabled{opacity:.45;cursor:not-allowed}input,select{min-height:42px;max-width:100%;border:1px solid #cdd7db;background:#fff;color:#142126;border-radius:8px;padding:8px}label{display:grid;gap:5px;font-size:13px;font-weight:650}.hero{background:#122024;color:#f4f8f5;border-radius:23px;padding:clamp(22px,5vw,52px);background-image:radial-gradient(ellipse at 100% 0%,#425838 0%,transparent 68%);display:grid;gap:12px}.eyebrow{letter-spacing:.21em;text-transform:uppercase;color:#c9f470;font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,62px);letter-spacing:-.06em;line-height:1.07}.hero p{color:#cbd9d5;line-height:1.5}.badge{display:inline-block;width:max-content;padding:5px 10px;background:#dff0c7;color:#34451c;border-radius:30px;font-size:12px;font-weight:750}.controls,.panel{background:#fff;border:1px solid #dce4e5;border-radius:18px;padding:18px;margin-top:16px}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px}.controls label{flex:1;min-width:136px;max-width:270px}.panel h2{font-size:20px}.sect-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.hint{color:#506367;font-size:13px;line-height:1.55}.mode{margin-left:auto;display:flex;gap:6px;align-items:center}.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.card{background:#f3f6f5;border:1px solid #e4ece8;border-radius:13px;padding:14px}.card strong{font-size:clamp(21px,3vw,31px);display:block;letter-spacing:-.04em;margin:5px 0;font-variant-numeric:tabular-nums}.label{font-size:13px;color:#384e50}.tiny{font-size:11px;color:#4f6264}.table{overflow:auto}table{width:100%;border-collapse:collapse;min-width:690px;font-variant-numeric:tabular-nums}caption{text-align:left;position:absolute;clip-path:inset(100%)}th,td{padding:11px 8px;border-bottom:1px solid #e9eeee;white-space:nowrap;text-align:right}th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}th{font-size:12px;color:#456065}.tag{padding:4px 8px;border-radius:20px;background:#fff0d2;color:#624716;font-size:11px}.tag.ok{background:#e6f3e3;color:#345a2b}details summary{font-weight:750;cursor:pointer}details[open] summary{margin-bottom:12px}.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin:12px 0}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#status,#cloudNote{margin-top:10px;min-height:1.5em} .tag.late{background:#f9dada;color:#711a1a} footer{margin:18px 2px;color:#506367;font-size:12px} @media(max-width:550px){main{padding-top:12px}.panel,.controls{padding:13px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:10px}.mode{margin-left:0}.controls label{max-width:none}}
 </style></head><body><main>
 <header class="hero"><div class="eyebrow">Nexis Global / Commerce Intelligence</div><h1>电商数据看板</h1><p>7 家客户与 3 间自营店。广告、原帖、店铺业绩和待处理订单分开看。</p><span class="badge" id="badge">日汇总 · 未自动同步</span></header>
 <section class="controls" aria-label="日期和显示模式">
@@ -10,6 +10,11 @@
 <section class="panel" aria-labelledby="ownTitle"><div class="sect-head"><h2 id="ownTitle">自营店 · BigSeller 订单工作台</h2><span class="hint">新订单按日；待处理订单用每个店最新快照，不跨天累加。</span></div>
 <div class="cards" id="ownCards"></div><div class="table"><table><caption>自营三店订单与广告</caption><thead><tr><th>店铺</th><th>店铺订单</th><th>广告花费</th><th>新订单（分日期合计）</th><th>待处理（最新快照）</th><th>待处理快照日期</th></tr></thead><tbody id="ownRows"></tbody></table></div>
 <details><summary>查看每天的订单记录</summary><p class="hint">仅保存日汇总，不保存买家资料、运单或打印文件；三个平台各自显示。</p><div class="table"><table><caption>订单中台日明细</caption><thead><tr><th>来源店铺</th><th>马来西亚日期</th><th>当天新订单</th><th>当天记录的待处理</th></tr></thead><tbody id="queueRows"></tbody></table></div></details></section>
+<section class="panel" aria-labelledby="dispatchTitle"><div class="sect-head"><h2 id="dispatchTitle">待发货 · 物流与到期时间</h2><span class="hint">马来西亚时间（UTC+8） · 按最早发货截止排序</span></div>
+<p class="hint" id="dispatchStatus" role="status"></p>
+<div class="controls" style="box-shadow:none;margin:10px 0;padding:12px"><label>自营店<select id="dispatchShop"><option value="">三个平台</option><option value="own_s">Shopee</option><option value="own_t">TikTok Shop</option><option value="own_l">Lazada</option></select></label><label>物流方式<select id="dispatchChannel"><option value="">全部物流</option><option>SPX Express</option><option>Collection Point</option><option>Pos Malaysia</option><option>Instant</option><option>其他</option></select></label><label>截止提醒<select id="dispatchUrgency"><option value="">全部</option><option value="urgent">6 小时内到期</option><option value="late">已过截止</option><option value="unknown">到期时间未核实</option></select></label></div>
+<div class="cards" id="dispatchCards"></div><div class="table"><table><caption>待发货订单物流、下单时间和截止时间</caption><thead><tr><th>店铺</th><th>物流方式（保留原名）</th><th>下单时间</th><th>付款时间</th><th>发货截止（Expire）</th><th>截止状态</th></tr></thead><tbody id="dispatchRows"></tbody></table></div>
+<details><summary>导入 BigSeller 物流快照</summary><p class="hint">只存本机。选店后导入这间店当前待处理的完整快照，新快照会替换旧快照。不要上传买家姓名、电话、地址、订单号或运单号。</p><div class="form"><label>导入到<select id="dispatchImportShop"><option value="own_s">Shopee</option><option value="own_t">TikTok Shop</option><option value="own_l">Lazada</option></select></label><label>上传 CSV<input id="dispatchFile" type="file" accept=".csv,text/csv"></label></div><div class="tools"><button class="alt" id="dispatchTemplate">下载物流 CSV 模板</button></div><p class="hint">字段：order_time,paid_time,expire_time,logistics；时间格式 YYYY-MM-DD HH:mm，可留空，不用付款时间替代下单时间。</p><p id="dispatchImportStatus" role="status" class="hint"></p></details></section>
 <section class="panel" aria-labelledby="salesTitle"><div class="sect-head"><h2 id="salesTitle">01　销售店</h2><span class="hint">店铺销售来自 Seller Center；ROAS 仅按同源广告收入与花费计算。</span></div>
 <div class="cards" id="salesCards"></div><div class="table"><table><caption>销售店分项数据</caption><thead><tr><th>店铺</th><th>店铺订单</th><th>件数</th><th>店铺销售额</th><th>GMV Max 花费</th><th>ROAS</th><th>报表</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
 <section class="panel" aria-labelledby="brandTitle"><div class="sect-head"><h2 id="brandTitle">02　Ads Manager 付费视频</h2><span class="hint">15 秒有效观看不等于总播放量。</span></div>
@@ -191,5 +196,65 @@ $('acctFilter').onchange=show;
 $('paidDate').value=dayNow();
 uiReady=true;fillExtra();show();
 
+
+
+const dispatchSlots=['own_s','own_t','own_l'];
+const classifyLogistics=(value)=>{
+ const t=value.toLowerCase();
+ if(/collection\s*point|pick[- ]?up point|自提/.test(t))return 'Collection Point';
+ if(/\binstant\b|即时/.test(t))return 'Instant';
+ if(/\bpos malaysia\b|\bmyp[o0]s\b/.test(t))return 'Pos Malaysia';
+ if(/\bspx\b|shopee express|\bxbx\b/.test(t))return 'SPX Express';
+ return '其他';
+};
+function myMinute(s){
+ if(typeof s!=='string'||!s)return null;
+ const m=s.match(/^(\d{4}-\d{2}-\d{2})[ T]([01]\d|2[0-3]):([0-5]\d)$/);
+ if(!m||!dayOK(m[1]))return null;
+ return Date.parse(m[1]+'T'+m[2]+':'+m[3]+':00+08:00');
+}
+function expiry(r,now){
+ const d=myMinute(r.expire);
+ if(d===null)return ['unknown','未核实'];
+ if(d<=now)return ['late','已过截止'];
+ if(d-now<=21600000)return ['urgent',Math.ceil((d-now)/60000)+' 分钟内'];
+ return ['normal','未到截止'];
+}
+function parseDispatch(content){
+ const lines=content.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(s=>s.trim());
+ const heads=parseLine(lines.shift()||'').map(s=>s.toLowerCase()), schema=['order_time','paid_time','expire_time','logistics'];
+ if(heads.length!==4||!schema.every(k=>heads.includes(k))||lines.length>3650)throw Error('请用指定的四栏格式，最多 3650 行。');
+ return lines.map((line,i)=>{
+  const v=parseLine(line);if(v.length!==4)throw Error('第 '+(i+2)+' 行栏数不正确。');
+  const [order,paid,expire,logistics]=schema.map(k=>v[heads.indexOf(k)]);
+  if(!logistics||logistics.length>160)throw Error('第 '+(i+2)+' 行物流名称无效。');
+  if([order,paid,expire].some(t=>t&&myMinute(t)===null))throw Error('第 '+(i+2)+' 行时间格式不正确。');
+  const e=myMinute(expire),o=myMinute(order),p=myMinute(paid);
+  if((e!==null&&o!==null&&e<o)||(e!==null&&p!==null&&e<p)||(o!==null&&p!==null&&p<o))throw Error('第 '+(i+2)+' 行时间先后不正确。');
+  return {order,paid,expire,logistics};
+ });
+}
+function showDispatch(now=Date.now()){
+ const target=$('dispatchShop').value, group=$('dispatchChannel').value, only=$('dispatchUrgency').value;
+ const from=(db.dispatch||{}), namesBy=names(), slots=dispatchSlots.filter(s=>!target||s===target);
+ const rows=slots.flatMap(slot=>(from[slot]?.rows||[]).map(r=>({...r,slot,group:classifyLogistics(r.logistics),status:expiry(r,now)})));
+ const showing=rows.filter(r=>(!group||r.group===group)&&(!only||r.status[0]===only)).sort((a,b)=>(myMinute(a.expire)??Infinity)-(myMinute(b.expire)??Infinity));
+ const label=s=>db.names[s]||namesBy[s]||s;
+ const table=$('dispatchRows');table.replaceChildren();
+ for(const r of showing){const tr=el('tr');[label(r.slot),r.group===r.logistics?r.group:r.group+' · '+r.logistics,r.order||'—',r.paid||'—',r.expire||'—'].forEach((v,i)=>tr.append(el(i===0?'th':'td',v)));const cell=el('td'),tag=el('span',r.status[1]);tag.className='tag'+(r.status[0]==='normal'?' ok':r.status[0]==='late'?' late':'');cell.append(tag);tr.append(cell);table.append(tr);}
+ if(!showing.length){const tr=el('tr'),td=el('td','没有符合条件的快照明细。');td.colSpan=6;tr.append(td);table.append(tr);}
+ const snapshots=slots.filter(s=>from[s]).map(s=>label(s)+'：'+(from[s].label||new Intl.DateTimeFormat('sv-SE',{timeZone:zone,dateStyle:'short',timeStyle:'short'}).format(new Date(from[s].at))));
+ $('dispatchStatus').textContent=snapshots.length?'本机快照（非实时）｜'+snapshots.join('；')+'。处理前请核对 BigSeller。':'暂无快照，不能判断有没有待发货订单。';
+ const count=(kind)=>snapshots.length?num(showing.filter(r=>r.status[0]===kind).length):'—';
+ cards($('dispatchCards'),[['显示中的订单',snapshots.length?num(showing.length):'—','仅当前筛选项'],['6 小时内到期',count('urgent'),'按快照的截止时间'],['已过截止',count('late'),'不代表平台已取消']]);
+}
+for(const key of ['dispatchShop','dispatchChannel','dispatchUrgency'])$(key).onchange=()=>showDispatch();
+$('dispatchTemplate').onclick=()=>dl('bigseller-shipment-template.csv','order_time,paid_time,expire_time,logistics\n','text/csv;charset=utf-8');
+$('dispatchFile').onchange=async e=>{
+ const file=e.target.files[0],slot=$('dispatchImportShop').value;if(!file||!dispatchSlots.includes(slot))return;
+ try{if(file.size>650000)throw Error('文件不可超过 650 KB。');const rows=parseDispatch(await file.text());if(!rows.length)throw Error('没有可导入的行；原快照未变动。');save({...db,dispatch:{...(db.dispatch||{}),[slot]:{at:new Date().toISOString(),rows}}});$('dispatchShop').value=slot;$('dispatchChannel').value=$('dispatchUrgency').value='';showDispatch();$('dispatchImportStatus').textContent='已保存 '+rows.length+' 行本机快照。';}
+ catch(error){$('dispatchImportStatus').textContent=error.message;}finally{e.target.value='';}
+};
+showDispatch();setInterval(()=>showDispatch(),60000);
 
 </script></body></html>
