@@ -6,9 +6,50 @@
 .frontNav{display:flex;gap:10px;margin-top:14px}.frontNav button{flex:1;min-height:48px;background:#fff;color:#142126;border:1px solid #c9d8d7}.frontNav [aria-pressed="true"]{background:#142126;color:white;border-color:#142126}
 .hero{padding:clamp(18px,4vw,35px);gap:7px}.hero h1{font-size:clamp(30px,6vw,47px)}.startPanel{border-top:4px solid #a9cd55}.startPanel h2{font-size:23px}.subpanel{background:#f8faf9;margin:10px 0;padding:10px 13px;border-radius:11px}.manageNav{margin-top:16px;text-align:right}.manageNav button{background:transparent;color:#40565b;text-decoration:underline;border:0;font-weight:550;padding:7px}.controlSelect{max-width:320px}.focusCard{margin-top:8px}.focusCard strong{font-size:clamp(20px,4vw,31px)}.quiet{font-size:12px;color:#4f6264;margin-top:10px}
 @media(max-width:550px){.frontNav{position:sticky;top:0;padding:6px 0;background:#edf1f3;z-index:2}.startPanel .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.startPanel .cards .card:first-child{grid-column:1/-1}.hero p{display:none}}
+
+.hero.xHero{isolation:isolate;position:relative;overflow:hidden;background-color:#7e102b;background-image:radial-gradient(ellipse at 86% 20%,#d54c55 0%,transparent 50%),linear-gradient(125deg,#310e21 3%,#761630 48%,#ab2944 100%);min-height:215px;padding-right:clamp(140px,38%,380px)}
+.xHero>h1,.xHero>p,.xHero>.badge,.xBrand{position:relative;z-index:2}
+.xHero>p{color:#fff1e7}.xBrand{display:flex;align-items:center;gap:12px;margin-bottom:5px}
+.xBrand>.eyebrow{color:#ffe2a0;letter-spacing:.15em}.xPatch{display:grid;place-items:center;width:51px;height:45px;border-radius:10px;background:#fffef6;flex:none}
+.xPatch svg{width:36px;height:31px;display:block}
+.xSanta{position:absolute;z-index:1;pointer-events:none;width:clamp(140px,37%,260px);height:auto;right:clamp(5px,2.5%,37px);bottom:3px}
+.xSnow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.xSnow i{font-style:normal;position:absolute;top:-28px;left:var(--x);font-size:var(--z);line-height:1;color:#ffcdcb;opacity:.62;animation:xFall var(--d) linear var(--p) infinite}
+.xSnow i:nth-child(3n){color:#ff7c93}.xSnow i:nth-child(4n){color:#fff3e6}
+@keyframes xFall{to{transform:translate(var(--dr),270px) rotate(180deg)}}
+.xWave{transform-origin:173px 145px;animation:xWave 3.5s ease-in-out infinite}
+@keyframes xWave{0%,20%,100%{transform:rotate(0)}35%,60%{transform:rotate(-12deg)}47%,72%{transform:rotate(14deg)}}
+.xSantaBob{animation:xBob 4s ease-in-out infinite}
+@keyframes xBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.xEyes{transform-origin:center;transform-box:fill-box;animation:xBlink 5s infinite}@keyframes xBlink{0%,89%,96%,100%{transform:scaleY(1)}92%{transform:scaleY(.12)}}
+.xPause{position:absolute;bottom:9px;right:10px;z-index:3;min-width:40px;min-height:40px;padding:7px 10px;background:#351122de;border:1px solid #ffd9bc44;color:#fff4ea}
+.xStill .xSnow i,.xStill .xWave,.xStill .xSantaBob,.xStill .xEyes{animation-play-state:paused}
+.navFestiveIcon{display:inline-block;margin-inline-end:6px}.frontNav button:hover .navFestiveIcon,.frontNav button:focus-visible .navFestiveIcon{animation:xIcon .55s ease both}
+@keyframes xIcon{45%{transform:translateY(-4px) rotate(-9deg)}75%{transform:rotate(7deg)}}
+@media(max-width:550px){.hero.xHero{min-height:167px;padding:17px 125px 17px 17px}.xHero h1{font-size:clamp(21px,7.6vw,36px);letter-spacing:-.035em;white-space:normal}.xSanta{width:143px;right:1px;bottom:4px}.xBrand{gap:6px}.xBrand .eyebrow{font-size:10px}.xPatch{width:40px;height:36px}.xPatch svg{width:28px;height:24px}.xPause{min-width:34px;min-height:34px;bottom:6px;right:6px;font-size:13px}.navFestiveIcon{margin-inline-end:4px}}
+@media(prefers-reduced-motion:reduce){.xSnow i,.xWave,.xSantaBob,.xEyes,.navFestiveIcon{animation:none!important}.xSnow i:nth-child(2n){top:28%}.xSnow i:nth-child(2n+1){top:75%}}
 </style></head><body><main>
-<header class="hero"><div class="eyebrow">Nexis Global / Commerce Intelligence</div><h1>Nexis 店铺工作台</h1><p>先处理自己的订单，有需要再查看客户广告。</p><span class="badge" id="badge">日汇总 · 未自动同步</span></header>
-<nav class="frontNav" aria-label="主要功能"><button id="goOrders" aria-pressed="true">今天要发的单</button><button id="goClients" aria-pressed="false">客户广告</button></nav>
+<header class="hero xHero"><div class="xSnow" aria-hidden="true"><i style="--x:5%;--z:19px;--d:5s;--p:-0s;--dr:12px">❄</i><i style="--x:22%;--z:7px;--d:9s;--p:-7s;--dr:-18px">·</i><i style="--x:39%;--z:8px;--d:13s;--p:-1s;--dr:12px">·</i><i style="--x:56%;--z:9px;--d:8s;--p:-8s;--dr:-18px">·</i><i style="--x:73%;--z:6px;--d:12s;--p:-2s;--dr:12px">·</i><i style="--x:90%;--z:13px;--d:7s;--p:-9s;--dr:-18px">❄</i><i style="--x:8%;--z:8px;--d:11s;--p:-3s;--dr:12px">·</i><i style="--x:25%;--z:9px;--d:6s;--p:-10s;--dr:-18px">·</i><i style="--x:42%;--z:19px;--d:10s;--p:-4s;--dr:12px">·</i><i style="--x:59%;--z:7px;--d:5s;--p:-11s;--dr:-18px">·</i><i style="--x:76%;--z:13px;--d:9s;--p:-5s;--dr:12px">❄</i><i style="--x:93%;--z:9px;--d:13s;--p:-12s;--dr:-18px">·</i><i style="--x:11%;--z:6px;--d:8s;--p:-6s;--dr:12px">·</i><i style="--x:28%;--z:7px;--d:12s;--p:-0s;--dr:-18px">·</i><i style="--x:45%;--z:8px;--d:7s;--p:-7s;--dr:12px">·</i><i style="--x:62%;--z:13px;--d:11s;--p:-1s;--dr:-18px">❄</i><i style="--x:79%;--z:19px;--d:6s;--p:-8s;--dr:12px">·</i><i style="--x:96%;--z:7px;--d:10s;--p:-2s;--dr:-18px">·</i><i style="--x:14%;--z:8px;--d:5s;--p:-9s;--dr:12px">·</i><i style="--x:31%;--z:9px;--d:9s;--p:-3s;--dr:-18px">·</i><i style="--x:48%;--z:13px;--d:13s;--p:-10s;--dr:12px">❄</i><i style="--x:65%;--z:7px;--d:8s;--p:-4s;--dr:-18px">·</i><i style="--x:82%;--z:8px;--d:12s;--p:-11s;--dr:12px">·</i></div><svg class="xSanta" viewBox="0 0 264 220" aria-hidden="true">
+<defs><linearGradient id="xcoat" x2="1" y2="1"><stop stop-color="#f64b51"/><stop offset="1" stop-color="#ac102d"/></linearGradient><linearGradient id="xgold" x2="0" y2="1"><stop stop-color="#ffe7a0"/><stop offset="1" stop-color="#f5a34f"/></linearGradient></defs>
+<ellipse cx="132" cy="195" rx="92" ry="11" fill="#310913" opacity=".55"/>
+<circle cx="134" cy="101" r="87" fill="#fa6d72" opacity=".2"/><circle cx="134" cy="101" r="76" fill="none" stroke="#ffb3ac" stroke-opacity=".28"/>
+<path d="M44 156 57 132 69 156H63L74 174H42L51 157Z" fill="#42715e"/><path d="M204 118 219 93 234 118H226L241 142H199L211 117Z" fill="#508675"/><path d="M218 141h4v24h-4" fill="#8e4d45"/>
+<g class="xSantaBob">
+<path d="M95 163h30l-2 30H91q-10-7 4-15Zm43 1h37l8 18q7 11-5 11h-38Z" fill="#281e29"/>
+<path d="M87 140q44-31 95 0l6 32q-2 13-14 13H98q-15 0-19-14Z" fill="url(#xcoat)"/>
+<path d="M86 162q48 9 97 0" fill="none" stroke="#2e2632" stroke-width="11"/><rect x="128" y="160" width="19" height="15" rx="4" fill="url(#xgold)"/><rect x="133" y="164" width="9" height="7" rx="2" fill="#392633"/>
+<g class="xWave"><path d="M173 145q24 0 34-25" fill="none" stroke="#c6223d" stroke-width="22" stroke-linecap="round"/><path d="M204 122l6-13" stroke="#fff4e8" stroke-width="15" stroke-linecap="round"/><path d="M211 108q-5-8 2-13l3 1q0-11 7-10 16 2 6 16l-7 9Z" fill="#ffd49a"/></g>
+<path d="M89 138q-20 7-23 22" fill="none" stroke="#cc2441" stroke-width="17" stroke-linecap="round"/><circle cx="66" cy="162" r="10" fill="#fff3e5"/>
+<ellipse cx="134" cy="99" rx="25" ry="29" fill="#f6b48b"/><circle cx="108" cy="99" r="7" fill="#f6b48b"/><circle cx="160" cy="98" r="7" fill="#f6b48b"/>
+<path d="M109 106q9 8 21 4 14 5 29-5 8 10 1 24-10 22-27 21-22 0-29-17-7-13 5-27Z" fill="#fff7ed"/>
+<path d="M113 91q6-6 12-2m18 0q6-3 12 2" stroke="#fff6ef" stroke-width="4" stroke-linecap="round"/>
+<g class="xEyes" fill="#33212b"><circle cx="121" cy="98" r="3.4"/><circle cx="146" cy="98" r="3.4"/></g><circle cx="134" cy="106" r="6.5" fill="#ec8a80"/><path d="M126 120q8 7 16-1" stroke="#b34651" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M106 81q-1-38 23-53 24-13 45 15l-10 15q-7-9-15-9l8 30Z" fill="url(#xcoat)"/><circle cx="171" cy="51" r="10" fill="#fff6e9"/><path d="M105 80q26-9 53-1" fill="none" stroke="#fff9f1" stroke-width="13" stroke-linecap="round"/>
+</g><rect x="41" y="170" width="33" height="24" rx="3" fill="#498b72"/><path d="M57 171v24m-17-18h34" stroke="#ffe0a0" stroke-width="3"/><path d="M56 170Q44 158 48 158q10-4 9 12m0 0q15-12 15-6-2 7-15 6" fill="none" stroke="#ffe0a0" stroke-width="2.5"/><rect x="201" y="163" width="31" height="30" rx="3" fill="#df4759"/><path d="M216 165v28m-15-21h31" stroke="#ffe0a0" stroke-width="3"/>
+</svg><div class="xBrand"><span class="xPatch"><svg class="contact-logo" viewBox="0 0 130 108" width="112" height="95" role="img" aria-label="Nexis Global"><path fill="#131619" d="M4 66V7l9-6 101 52V3h11v59l-9 6L15 16v50z"/>
+  <path fill="#ffeb00" d="M72 23 97 3h11v6L83 29zM23 61l25-20 11 6-25 19H23z"/>
+  <path fill="#131619" d="M2 103V77h4l5 15V77h4v26h-4L6 88v15zm33 0V77h11v4h-7v7h6v4h-6v7h7v4zm28 0 5-14-5-12h4l3 8 3-8h4l-5 12 5 14h-4l-3-9-3 9zm32 0V77h4v26zm22-8h4v2c0 2 1 3 2 3s2-1 2-3c0-2-1-3-4-6s-4-5-4-8c0-4 2-7 6-7s6 3 6 7v1h-4v-1c0-2-1-3-2-3s-2 1-2 3 1 3 4 6 4 5 4 8c0 4-2 7-6 7s-6-3-6-7z" transform="translate(0 2)"/></svg></span><div class="eyebrow">NEXIS GLOBAL <span aria-hidden="true">✦</span> CHRISTMAS</div></div><h1>Nexis 店铺工作台</h1><p>先处理自己的订单，有需要再查看客户广告。</p><span class="badge" id="badge">日汇总 · 未自动同步</span><button type="button" id="holidayMotion" class="xPause" aria-label="暂停圣诞动画" aria-pressed="false" title="暂停圣诞动画">Ⅱ</button></header>
+<nav class="frontNav" aria-label="主要功能"><button id="goOrders" aria-pressed="true"><span class="navFestiveIcon" aria-hidden="true">🎁</span>今天要发的单</button><button id="goClients" aria-pressed="false"><span class="navFestiveIcon" aria-hidden="true">✨</span>客户广告</button></nav>
 <section id="ordersView" aria-label="自营订单">
 <div class="panel startPanel"><div class="sect-head"><h2>先看待发货</h2><span class="hint">自营 Shopee · TikTok Shop · Lazada</span></div><div class="cards" id="todayCards"></div><p class="hint" id="todayHint"></p></div><details class="panel" aria-labelledby="dispatchTitle"><summary id="dispatchTitle">查看哪一单先发</summary><div class="sect-head"><span class="hint">马来西亚时间（UTC+8） · 按最早发货截止排序</span></div>
 <p class="hint" id="dispatchStatus" role="status"></p>
@@ -296,4 +337,5 @@ $('goClients').onclick=()=>switchFront('clients');
 $('settingsBtn').onclick=()=>{const s=$('settingsView');s.hidden=!s.hidden;$('settingsBtn').setAttribute('aria-expanded',String(!s.hidden));};
 updateFront();drawToday();
 
+const xButton=$('holidayMotion'), xHeader=xButton.closest('.xHero'); xButton.onclick=()=>{const stopped=xHeader.classList.toggle('xStill'); const label=stopped?'播放圣诞动画':'暂停圣诞动画'; xButton.textContent=stopped?'▶':'Ⅱ'; xButton.title=label; xButton.setAttribute('aria-label',label); xButton.setAttribute('aria-pressed',String(stopped));};
 </script></body></html>
